@@ -22,6 +22,8 @@
       "group": "Senior & Serie",
       "gender": "Femminile",
       "tier": "Regionale",
+      "fipavCommittee": "12000",
+      "fipavCommitteeName": "CR Lazio",
       "order": 2
     },
     "DF": {
@@ -31,6 +33,8 @@
       "group": "Senior & Serie",
       "gender": "Femminile",
       "tier": "Regionale",
+      "fipavCommittee": "12000",
+      "fipavCommitteeName": "CR Lazio",
       "order": 3
     },
     "CM": {
@@ -40,6 +44,8 @@
       "group": "Senior & Serie",
       "gender": "Maschile",
       "tier": "Regionale",
+      "fipavCommittee": "12000",
+      "fipavCommitteeName": "CR Lazio",
       "order": 1
     },
     "17F": {
@@ -58,6 +64,8 @@
       "group": "Senior & Serie",
       "gender": "Maschile",
       "tier": "Territoriale",
+      "fipavCommittee": "12061",
+      "fipavCommitteeName": "CT Viterbo",
       "order": 4
     },
     "17FB": {
