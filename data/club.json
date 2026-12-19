@@ -1,0 +1,162 @@
+{
+  "name": "ISVF",
+  "fullName": "Isola Sacra Volley Fiumicino",
+  "season": "2026/2027",
+  "city": "Fiumicino (RM)",
+  "tagline": "Due anime storiche, un'unica grande passione per la pallavolo a Fiumicino.",
+  "social": {
+    "instagramUrl": "https://www.instagram.com/isvf_isolasacravolleyfiumicino/",
+    "instagramHandle": "@isvf_isolasacravolleyfiumicino"
+  },
+  "contacts": {
+    "emails": [
+      {
+        "label": "Segreteria ISVF",
+        "address": "isvfiumicino@gmail.com"
+      },
+      {
+        "label": "Segreteria Volley Fiumicino",
+        "address": "volleyfiumicino@yahoo.it"
+      }
+    ]
+  },
+  "venues": {
+    "ITC PAOLO BAFFI": {
+      "id": "baffi",
+      "shortName": "ITC Paolo Baffi",
+      "fullName": "Palestra I.I.S. Paolo Baffi",
+      "address": "Via Gennaro Maffettone, 00054 Fiumicino (RM)",
+      "area": "Fiumicino / Isola Sacra",
+      "description": "Casa delle serie regionali (Serie C Maschile, Serie C Femminile, Serie D Femminile), della 1ª Divisione e delle principali categorie agonistiche giovanili.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Palestra+Paolo+Baffi+Via+Gennaro+Maffettone+Fiumicino"
+    },
+    "PARCO LEONARDO": {
+      "id": "parco-leonardo",
+      "shortName": "Parco Leonardo",
+      "fullName": "Palestra Plesso Parco Leonardo (I.C. G.B. Grassi)",
+      "address": "Via Varsavia 11-13, 00054 Fiumicino (RM)",
+      "area": "Parco Leonardo",
+      "description": "Impianto di riferimento per l'Under 19 Femminile, i campionati promozionali AICS e le gare serali del settore agonistico.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Via+Varsavia+11,+00054+Fiumicino+RM"
+    },
+    "S.E. MADONNELLA": {
+      "id": "madonnella",
+      "shortName": "S.E. Madonnella",
+      "fullName": "S.E. Madonnella - I.C. G.B. Grassi",
+      "address": "Via della Scafa, 175 - Isola Sacra, 00054 Fiumicino (RM)",
+      "area": "Isola Sacra",
+      "description": "Cuore pulsante del vivaio giovanile Under 13 e dei campionati giovanili Under 15 e Under 17 del circuito AICS e FIPAV.",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Via+della+Scafa+175,+Isola+Sacra,+00054+Fiumicino+RM"
+    }
+  },
+  "categories": {
+    "CM": {
+      "code": "CM",
+      "name": "Serie C Maschile",
+      "shortLabel": "Serie C M",
+      "group": "Senior & Serie",
+      "gender": "Maschile",
+      "tier": "Regionale",
+      "order": 1
+    },
+    "CF": {
+      "code": "CF",
+      "name": "Serie C Femminile",
+      "shortLabel": "Serie C F",
+      "group": "Senior & Serie",
+      "gender": "Femminile",
+      "tier": "Regionale",
+      "order": 2
+    },
+    "DF": {
+      "code": "DF",
+      "name": "Serie D Femminile",
+      "shortLabel": "Serie D F",
+      "group": "Senior & Serie",
+      "gender": "Femminile",
+      "tier": "Regionale",
+      "order": 3
+    },
+    "1DM": {
+      "code": "1DM",
+      "name": "1ª Divisione Maschile",
+      "shortLabel": "1ª Div. M",
+      "group": "Senior & Serie",
+      "gender": "Maschile",
+      "tier": "Territoriale",
+      "order": 4
+    },
+    "19F": {
+      "code": "19F",
+      "name": "Under 19 Femminile",
+      "shortLabel": "Under 19 F",
+      "group": "Settore Giovanile",
+      "gender": "Femminile",
+      "tier": "Giovanile",
+      "order": 5
+    },
+    "17M": {
+      "code": "17M",
+      "name": "Under 17 Maschile",
+      "shortLabel": "Under 17 M",
+      "group": "Settore Giovanile",
+      "gender": "Maschile",
+      "tier": "Giovanile",
+      "order": 6
+    },
+    "17F": {
+      "code": "17F",
+      "name": "Under 17 Femminile",
+      "shortLabel": "Under 17 F",
+      "group": "Settore Giovanile",
+      "gender": "Femminile",
+      "tier": "Giovanile",
+      "order": 7
+    },
+    "17FB": {
+      "code": "17FB",
+      "name": "Under 17 Femminile (Gr. B)",
+      "shortLabel": "Under 17 F (B)",
+      "group": "Settore Giovanile",
+      "gender": "Femminile",
+      "tier": "Giovanile",
+      "order": 8
+    },
+    "15M": {
+      "code": "15M",
+      "name": "Under 15 Maschile",
+      "shortLabel": "Under 15 M",
+      "group": "Settore Giovanile",
+      "gender": "Maschile",
+      "tier": "Giovanile",
+      "order": 9
+    },
+    "15FA": {
+      "code": "15FA",
+      "name": "Under 15 Femminile (Isola)",
+      "shortLabel": "Under 15 F (A)",
+      "group": "Settore Giovanile",
+      "gender": "Femminile",
+      "tier": "Giovanile",
+      "order": 10
+    },
+    "15FB": {
+      "code": "15FB",
+      "name": "Under 15 Femminile (Fiumicino)",
+      "shortLabel": "Under 15 F (B)",
+      "group": "Settore Giovanile",
+      "gender": "Femminile",
+      "tier": "Giovanile",
+      "order": 11
+    },
+    "13M": {
+      "code": "13M",
+      "name": "Under 13 Maschile",
+      "shortLabel": "Under 13 M",
+      "group": "Settore Giovanile",
+      "gender": "Maschile",
+      "tier": "Giovanile",
+      "order": 12
+    }
+  }
+}

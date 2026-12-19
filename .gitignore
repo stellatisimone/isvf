@@ -1,0 +1,9 @@
+# PRIVACY: non caricare MAI online nessun file CSV grezzo (potrebbe contenere colonne refertisti/note)
+*.csv
+
+# File temporanei di sistema e Python
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+_site/

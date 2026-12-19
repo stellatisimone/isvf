@@ -1,0 +1,27 @@
+{
+  "name": "ISVF — Isola Sacra Volley Fiumicino",
+  "short_name": "ISVF Volley",
+  "description": "Web App ufficiale ISVF: prossime partite FIPAV e AICS, calendario completo, squadre e palestre a Fiumicino.",
+  "lang": "it-IT",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071e46",
+  "theme_color": "#071e46",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

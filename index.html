@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISVF — Isola Sacra Volley Fiumicino | Prossime Partite FIPAV &amp; AICS</title>
+  <meta
+    name="description"
+    content="Sito ufficiale ISVF - Isola Sacra Volley Fiumicino. Scopri tutte le prossime partite in casa FIPAV e AICS, le squadre, le palestre a Fiumicino e i contatti della società."
+  />
+  <meta name="theme-color" content="#071e46" />
+  <meta property="og:title" content="ISVF — Isola Sacra Volley Fiumicino" />
+  <meta
+    property="og:description"
+    content="Tutte le prossime partite casalinghe FIPAV e AICS, le squadre e le palestre di Fiumicino."
+  />
+  <meta property="og:image" content="logo_ISVF.png" />
+  <meta property="og:locale" content="it_IT" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ISVF Volley" />
+
+  <!-- Tipografia Sportiva -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="home">
+  <!-- Barra Superiore -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__club">ISVF • Isola Sacra Volley Fiumicino</div>
+      <div class="topbar__links">
+        <a href="mailto:isvfiumicino@gmail.com" class="topbar__link topbar__email-desktop">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          isvfiumicino@gmail.com
+        </a>
+        <a
+          href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="topbar__link topbar__link--ig"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          @isvf_isolasacravolleyfiumicino
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header Principale Sticky -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand" aria-label="ISVF Home">
+        <img src="assets/logo-isvf-transparent.png" alt="Logo ISVF" class="brand__logo" width="135" height="48" />
+        <div class="brand__text">
+          <span class="brand__sub">Isola Sacra Volley</span>
+          <span class="brand__city">Fiumicino</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigazione principale">
+        <a href="#partite" class="is-active">Prossime Partite</a>
+        <a href="calendario.html">Calendario</a>
+        <a href="#squadre">Squadre</a>
+        <a href="#societa">La Società</a>
+        <a href="#palestre">Palestre</a>
+        <a href="#webapp">Web App ISVF</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-ig-header"
+          aria-label="Seguici su Instagram"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <span>Instagram</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-open-btn"
+          aria-label="Apri menu di navigazione"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile a Comparsa -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__panel" role="dialog" aria-label="Menu Mobile ISVF">
+      <div>
+        <div class="mobile-drawer__top">
+          <img src="assets/logo-isvf-transparent.png" alt="Logo ISVF" height="36" style="height:36px;width:auto;" />
+          <button type="button" class="mobile-drawer__close" id="menu-close-btn" aria-label="Chiudi menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-nav-list">
+          <li><a href="#partite" class="mobile-nav-link is-active">Prossime Partite <span>→</span></a></li>
+          <li><a href="calendario.html" class="mobile-nav-link">Calendario Completo <span>→</span></a></li>
+          <li><a href="#squadre" class="mobile-nav-link">Le Nostre Squadre <span>→</span></a></li>
+          <li><a href="#societa" class="mobile-nav-link">La Società ISVF <span>→</span></a></li>
+          <li><a href="#palestre" class="mobile-nav-link">Palestre &amp; Mappe <span>→</span></a></li>
+          <li><a href="#webapp" class="mobile-nav-link">📲 Installa Web App ISVF <span>→</span></a></li>
+          <li><a href="#contatti" class="mobile-nav-link">Contatti <span>→</span></a></li>
+        </ul>
+      </div>
+
+      <div class="mobile-drawer__footer">
+        <a
+          href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--red"
+        >
+          Seguici su Instagram
+        </a>
+        <a href="mailto:isvfiumicino@gmail.com" class="btn btn--outline-light">
+          Scrivi alla Segreteria
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO + MATCH CENTER IN PRIMO PIANO (Above-the-Fold) -->
+  <main>
+    <section class="hero-matchcenter" id="partite">
+      <div class="container">
+        <div class="hero__intro">
+          <div class="hero__eyebrow">
+            <span class="hero__eyebrow-dot"></span>
+            <span>Stagione <span class="js-season-label">2026/2027</span> • Gare Casalinghe Fiumicino</span>
+          </div>
+          <div class="hero__title-row">
+            <div>
+              <h1 class="hero__title">
+                Prossime Partite <span class="hero__title-accent">FIPAV &amp; AICS</span>
+              </h1>
+              <p class="hero__subtitle">
+                Tutti gli appuntamenti in casa delle formazioni <strong>ISVF</strong> nei palazzetti di Fiumicino: vieni a sostenere le nostre squadre!
+              </p>
+            </div>
+            <div>
+              <a href="calendario.html" class="btn btn--outline-light">
+                Calendario Stagione Intera →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spotlight Prossima Gara Imminente -->
+        <div id="next-match-spotlight" class="spotlight-banner" aria-live="polite">
+          <div class="spotlight__main">
+            <span class="badge-live">Caricamento calendario...</span>
+          </div>
+        </div>
+
+        <!-- Pannello Centrale Match Center -->
+        <div class="match-center-panel">
+          <div class="mc-toolbar">
+            <div class="mc-toolbar__top">
+              <div class="mc-toolbar__heading">
+                <h2 class="mc-toolbar__title">In Campo a Fiumicino</h2>
+              </div>
+
+              <!-- Tabs Circuito FIPAV / AICS -->
+              <div class="fed-tabs" role="tablist" aria-label="Filtra per circuito sportivo">
+                <button
+                  type="button"
+                  class="fed-tab is-active"
+                  data-fed="ALL"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  FIPAV + AICS <span class="fed-tab__count" id="count-all">—</span>
+                </button>
+                <button
+                  type="button"
+                  class="fed-tab"
+                  data-fed="FIPAV"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  FIPAV <span class="fed-tab__count" id="count-fipav">—</span>
+                </button>
+                <button
+                  type="button"
+                  class="fed-tab"
+                  data-fed="AICS"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  AICS <span class="fed-tab__count" id="count-aics">—</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filtro Rapido Squadra / Categoria (Scorrevole Touch su Mobile) -->
+            <div class="cat-chips-scroll" id="home-category-chips" aria-label="Filtra per categoria">
+              <button type="button" class="cat-chip is-active" data-cat="ALL">Tutte le Squadre</button>
+            </div>
+          </div>
+
+          <!-- Contenitore Dinamico: Doppio Blocco FIPAV + AICS oppure Griglia Filtrata -->
+          <div id="home-matches-container" class="circuit-showcase">
+            <p class="empty-state">Caricamento prossime partite...</p>
+          </div>
+
+          <div class="mc-bottom-bar">
+            <span class="circuit-block__sub" id="mc-summary-text">
+              Orari e impianti ufficiali delle gare casalinghe ISVF a Fiumicino.
+            </span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn--outline-navy js-install-webapp" style="min-height:44px;padding:8px 14px;font-size:0.95rem;">
+                📲 Installa Web App ISVF
+              </button>
+              <a href="calendario.html" class="btn btn--primary" style="min-height:44px;">
+                Vedi Tutte le Partite &amp; Scarica Calendario
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE SQUADRE -->
+    <section class="section" id="squadre">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Stagione Sportiva <span class="js-season-label">2026/2027</span></span>
+          <h2 class="section-title">Le Nostre Squadre</h2>
+          <p class="section-desc">
+            Dalle serie regionali FIPAV fino al settore giovanile e ai campionati AICS: tocca una squadra per vedere tutte le sue gare in casa e salvarle sul telefono.
+          </p>
+        </div>
+
+        <div id="teams-showcase" class="teams-groups">
+          <!-- Popolato dinamicamente da app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE LA SOCIETÀ -->
+    <section class="section section--navy" id="societa">
+      <div class="container">
+        <div class="club-story-grid">
+          <div class="club-logo-showcase">
+            <img src="assets/logo-isvf-transparent.png" alt="Logo Ufficiale ISVF" width="250" height="89" />
+            <p style="color:#334155;font-weight:700;font-size:0.95rem;">
+              Isola Sacra Volley &amp; Volley Fiumicino
+            </p>
+            <div class="stats-row">
+              <div class="stat-item">
+                <div class="stat-item__num" id="stat-teams-count">12</div>
+                <div class="stat-item__label">Squadre</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item__num stat-item__num--red" id="stat-matches-count">108</div>
+                <div class="stat-item__label">Gare in Casa</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-item__num" id="stat-venues-count">3</div>
+                <div class="stat-item__label">Impianti</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="club-story__text">
+            <span class="section-kicker">Identità &amp; Territorio</span>
+            <h2 class="section-title" style="margin-bottom:16px;">
+              Due Anime Storiche, Un'Unica Grande Passione
+            </h2>
+            <p>
+              <strong>ISVF</strong> nasce dall'unione sportiva di due realtà storiche della pallavolo del nostro litorale:
+              <strong>Isola Sacra Volley</strong> e <strong>Volley Fiumicino</strong>. Un progetto condiviso pensato per offrire ad atlete, atleti e famiglie di Fiumicino un percorso tecnico e umano completo, dai primi passi nel settore giovanile fino ai campionati regionali di vertice.
+            </p>
+            <p>
+              Scendiamo in campo ogni settimana nei campionati federali <strong>FIPAV</strong> (serie regionali, divisioni territoriali e categorie giovanili Under) e nei tornei promozionali <strong>AICS</strong>, portando in alto i colori di Fiumicino.
+            </p>
+
+            <div class="club-pillars">
+              <div class="club-pillar">
+                <h3>Agonismo &amp; Serie Regionali</h3>
+                <p>Prime squadre maschili e femminili protagoniste nei campionati regionali del Lazio e nelle divisioni territoriali.</p>
+              </div>
+              <div class="club-pillar">
+                <h3>Vivaio &amp; Crescita Giovanile</h3>
+                <p>Percorsi dedicati dall'Under 13 all'Under 19 nei circuiti FIPAV e AICS per far crescere i talenti del territorio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE INSTAGRAM SPOTLIGHT -->
+    <section class="section section--alt" id="social">
+      <div class="container">
+        <div class="ig-banner">
+          <div>
+            <a
+              href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ig-banner__handle"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              @isvf_isolasacravolleyfiumicino
+            </a>
+            <h2 class="ig-banner__title">Vivi il Mondo ISVF in Tempo Reale su Instagram</h2>
+            <p class="ig-banner__desc">
+              Instagram è il nostro canale più attivo: seguici per non perdere risultati delle gare, locandine matchday, foto dal campo, storie dalle palestre ed eventi societari.
+            </p>
+            <div style="margin-top:18px;">
+              <a
+                href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--red"
+              >
+                Apri il Profilo Instagram Ufficiale →
+              </a>
+            </div>
+          </div>
+
+          <div class="ig-features">
+            <div class="ig-feature-card">
+              <div class="ig-feature-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <strong>Matchday &amp; Orari</strong>
+                <span>Locandine del weekend e aggiornamenti live</span>
+              </div>
+            </div>
+            <div class="ig-feature-card">
+              <div class="ig-feature-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+              </div>
+              <div>
+                <strong>Risultati Gare</strong>
+                <span>Esiti dai campi FIPAV e AICS di tutte le squadre</span>
+              </div>
+            </div>
+            <div class="ig-feature-card">
+              <div class="ig-feature-card__icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                  <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <strong>Foto &amp; Storie</strong>
+                <span>Scatti dalle partite, allenamenti e vita di squadra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE PALESTRE -->
+    <section class="section" id="palestre">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Dove Giochiamo a Fiumicino</span>
+          <h2 class="section-title">Le Nostre Palestre</h2>
+          <p class="section-desc">
+            Gli impianti delle gare casalinghe ISVF sul territorio di Fiumicino, con navigazione diretta Google Maps dallo smartphone.
+          </p>
+        </div>
+
+        <div id="venues-showcase" class="venues-grid">
+          <!-- Popolato dinamicamente da app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE INSTALLA WEB APP ISVF -->
+    <section class="section section--alt" id="webapp">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Web App Ufficiale</span>
+          <h2 class="section-title">Installa Web App ISVF</h2>
+          <p class="section-desc">
+            Porta <strong>ISVF Volley</strong> sempre con te senza passare dagli store: installa la Web App per aprirla a tutto schermo dall'icona sul telefono, con calendario partite e mappe palestre sempre aggiornati (anche con poco segnale in palestra).
+          </p>
+        </div>
+
+        <div class="pwa-box">
+          <div class="pwa-header-row">
+            <div class="pwa-header">
+              <img src="assets/icon-192.png" alt="Icona Web App ISVF Volley" class="pwa-app-icon" width="64" height="64" />
+              <div>
+                <strong style="font-family:var(--font-display);font-size:1.38rem;text-transform:uppercase;color:var(--navy-900);display:block;line-height:1.1;">
+                  ISVF Volley • Web App
+                </strong>
+                <span style="font-size:0.88rem;color:var(--text-500);">
+                  Leggerissima, gratuita, apertura istantanea a tutto schermo.
+                </span>
+              </div>
+            </div>
+
+            <button type="button" id="btn-pwa-install" class="btn btn--red js-install-webapp">
+              📲 Installa Web App ISVF
+            </button>
+          </div>
+
+          <div id="pwa-status-hint" class="pwa-status-hint" style="display:none;" role="status" aria-live="polite"></div>
+
+          <div class="pwa-guides-grid">
+            <!-- Guida iPhone / iPad -->
+            <div class="pwa-guide-card pwa-guide-card--ios">
+              <div class="pwa-guide-card__head">
+                <h3 class="pwa-guide-card__title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/>
+                  </svg>
+                  Su iPhone e iPad
+                </h3>
+                <span class="cat-badge">Safari</span>
+              </div>
+              <ol class="pwa-steps">
+                <li>
+                  <span class="pwa-step-num">1</span>
+                  <span>Apri questo sito usando il browser <strong>Safari</strong>.</span>
+                </li>
+                <li>
+                  <span class="pwa-step-num">2</span>
+                  <span>
+                    Tocca l'icona <span class="pwa-inline-badge">Condividi ↑</span> nella barra in basso (o in alto su iPad).
+                  </span>
+                </li>
+                <li>
+                  <span class="pwa-step-num">3</span>
+                  <span>
+                    Scorri il menu verso il basso, scegli <strong>"Aggiungi alla schermata Home"</strong> e conferma su <strong>Aggiungi</strong>.
+                  </span>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Guida Android -->
+            <div class="pwa-guide-card pwa-guide-card--android">
+              <div class="pwa-guide-card__head">
+                <h3 class="pwa-guide-card__title">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                  Su Smartphone Android
+                </h3>
+                <span class="cat-badge">Chrome</span>
+              </div>
+              <ol class="pwa-steps">
+                <li>
+                  <span class="pwa-step-num">1</span>
+                  <span>Apri questo sito con <strong>Google Chrome</strong> (o il browser del telefono).</span>
+                </li>
+                <li>
+                  <span class="pwa-step-num">2</span>
+                  <span>
+                    Tocca il pulsante menu <span class="pwa-inline-badge">⋮</span> con i tre puntini in alto a destra.
+                  </span>
+                </li>
+                <li>
+                  <span class="pwa-step-num">3</span>
+                  <span>
+                    Seleziona <strong>"Aggiungi a schermata Home"</strong> (oppure <strong>"Installa app"</strong>) e conferma.
+                  </span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE CONTATTI -->
+    <section class="section" id="contatti">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Informazioni &amp; Segreteria</span>
+          <h2 class="section-title">Contatta ISVF</h2>
+          <p class="section-desc">
+            Vuoi informazioni su prove, allenamenti, settore giovanile o campionati? Scrivici via email o contattaci direttamente su Instagram.
+          </p>
+        </div>
+
+        <div class="contacts-grid">
+          <a href="mailto:isvfiumicino@gmail.com" class="contact-card">
+            <div class="contact-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-card__label">Email ISVF</div>
+              <div class="contact-card__value">isvfiumicino@gmail.com</div>
+            </div>
+          </a>
+
+          <a href="mailto:volleyfiumicino@yahoo.it" class="contact-card">
+            <div class="contact-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-card__label">Email Volley Fiumicino</div>
+              <div class="contact-card__value">volleyfiumicino@yahoo.it</div>
+            </div>
+          </a>
+
+          <a
+            href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card contact-card--ig"
+          >
+            <div class="contact-card__icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-card__label">Direct &amp; Aggiornamenti</div>
+              <div class="contact-card__value">@isvf_isolasacravolleyfiumicino</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <img src="assets/logo-isvf-transparent.png" alt="Logo ISVF" class="site-footer__logo" width="120" height="43" />
+          <p style="font-size:0.9rem;max-width:380px;">
+            <strong>ISVF — Isola Sacra Volley Fiumicino</strong><br />
+            Pallavolo a Fiumicino: campionati regionali, territoriali, giovanili FIPAV e circuiti AICS.
+          </p>
+        </div>
+
+        <div>
+          <h4>Navigazione</h4>
+          <ul class="footer-links">
+            <li><a href="#partite">Prossime Partite FIPAV &amp; AICS</a></li>
+            <li><a href="calendario.html">Calendario Completo <span class="js-season-label">2026/2027</span></a></li>
+            <li><a href="#squadre">Le Nostre Squadre</a></li>
+            <li><a href="#palestre">Palestre a Fiumicino</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contatti &amp; Social</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:isvfiumicino@gmail.com">isvfiumicino@gmail.com</a></li>
+            <li><a href="mailto:volleyfiumicino@yahoo.it">volleyfiumicino@yahoo.it</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/isvf_isolasacravolleyfiumicino/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram: @isvf_isolasacravolleyfiumicino
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span>© ISVF — Isola Sacra Volley Fiumicino. Tutti i diritti riservati.</span>
+        <span>Fiumicino (RM) • Stagione Sportiva <span class="js-season-label">2026/2027</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
