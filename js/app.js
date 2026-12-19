@@ -279,11 +279,20 @@ function initHomePage(club, matchesData) {
 
       <div class="spotlight__actions">
         <a
-          href="${escapeHtml(nextMatch.mapsUrl)}"
+          href="https://www.youtube.com/@isvf6364"
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn--red"
-          style="min-height:42px;padding:8px 16px;font-size:0.95rem;"
+          style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+        >
+          ▶ Diretta YouTube
+        </a>
+        <a
+          href="${escapeHtml(nextMatch.mapsUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-light"
+          style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
         >
           Indicazioni Palestra
         </a>
@@ -291,7 +300,7 @@ function initHomePage(club, matchesData) {
           type="button"
           class="btn btn--outline-light js-ics-single"
           data-match-id="${escapeHtml(nextMatch.id)}"
-          style="min-height:42px;padding:8px 16px;font-size:0.95rem;"
+          style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
         >
           + Salva in Calendario
         </button>

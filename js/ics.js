@@ -37,6 +37,7 @@ function buildVEvent(match) {
     `${match.homeTeam} vs ${match.awayTeam}`,
     `Palestra: ${match.venueFullName} (${match.venueAddress})`,
     `Mappa Google Maps: ${match.mapsUrl}`,
+    `Dirette YouTube ISVF: https://www.youtube.com/@isvf6364`,
     `Instagram ISVF: https://www.instagram.com/isvf_isolasacravolleyfiumicino/`,
   ].join('\n');
 

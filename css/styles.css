@@ -235,6 +235,42 @@ button {
   gap: 8px;
 }
 
+.btn-yt-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  min-height: 40px;
+  border-radius: var(--radius-pill);
+  transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-yt-header svg {
+  color: #ff4d4d;
+}
+
+.btn-yt-header:hover {
+  background: var(--red-600);
+  border-color: var(--red-500);
+  transform: translateY(-1px);
+}
+
+.btn-yt-header:hover svg {
+  color: var(--white);
+}
+
+.btn-yt-header span {
+  display: none;
+}
+
 .btn-ig-header {
   display: inline-flex;
   align-items: center;
@@ -1946,7 +1982,8 @@ button {
     height: 38px;
   }
 
-  .btn-ig-header {
+  .btn-ig-header,
+  .btn-yt-header {
     min-height: 36px;
     padding: 6px 10px;
   }
@@ -1992,15 +2029,16 @@ button {
   }
 
   .spotlight__actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
   .spotlight__actions .btn {
-    min-height: 34px !important;
+    flex: 1 1 auto;
+    min-height: 33px !important;
     padding: 5px 8px !important;
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
   }
 
   /* Pannello Match Center compatto */
@@ -2462,7 +2500,8 @@ button {
     display: inline-flex;
   }
 
-  .btn-ig-header span {
+  .btn-ig-header span,
+  .btn-yt-header span {
     display: inline;
   }
 
@@ -2494,7 +2533,7 @@ button {
   }
 
   .contacts-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .pwa-guides-grid {
@@ -2602,6 +2641,10 @@ button {
 
   .venues-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contacts-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .site-footer__grid {
