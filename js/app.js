@@ -86,13 +86,14 @@ function formatCountdownText(match, now = new Date()) {
   return `Fischio d'inizio tra ${mins} minuti`;
 }
 
-function renderMatchCard(match, now = new Date()) {
+function renderMatchCard(match, now = new Date(), mobileExtra = false) {
   const isAics = match.federation === 'AICS';
   const relBadge = getRelativeDayBadge(match, now);
   const cardClasses = [
     'match-card',
     isAics ? 'match-card--aics' : '',
     relBadge && relBadge.isToday ? 'match-card--today' : '',
+    mobileExtra ? 'match-card--mobile-extra' : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -106,12 +107,15 @@ function renderMatchCard(match, now = new Date()) {
         <div class="match-card__badges">
           <span class="circuit-pill ${pillClass}">${escapeHtml(match.federation)}</span>
           <span class="cat-badge" title="${escapeHtml(match.categoryName)}">${escapeHtml(match.categoryName)}</span>
+          ${
+            relBadge
+              ? `<span class="day-flag ${relBadge.cls}">${escapeHtml(relBadge.label)}</span>`
+              : ''
+          }
         </div>
-        ${
-          relBadge
-            ? `<span class="day-flag ${relBadge.cls}">${escapeHtml(relBadge.label)}</span>`
-            : ''
-        }
+        <span class="match-card__inline-dt">
+          ${escapeHtml(weekdayShort)} ${match.day} ${escapeHtml(match.monthShort)} • <strong>${escapeHtml(match.time)}</strong>
+        </span>
       </div>
 
       <div class="match-card__datetime">
@@ -131,7 +135,7 @@ function renderMatchCard(match, now = new Date()) {
 
       <div class="match-card__footer">
         <div class="match-card__venue" title="${escapeHtml(match.venueFullName)} — ${escapeHtml(match.venueAddress)}">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true" style="flex-shrink:0;color:#0e76c7;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true" style="flex-shrink:0;color:#0e76c7;">
             <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
@@ -154,7 +158,8 @@ function renderMatchCard(match, now = new Date()) {
             data-match-id="${escapeHtml(match.id)}"
             aria-label="Salva gara nel calendario"
           >
-            + Calendario
+            <span class="lbl-cal-full">+ Calendario</span>
+            <span class="lbl-cal-short">+ Cal.</span>
           </button>
         </div>
       </div>
@@ -355,12 +360,19 @@ function initHomePage(club, matchesData) {
                 <h3 class="circuit-block__title">Prossime Gare Campionati FIPAV</h3>
               </div>
               <a href="calendario.html?fed=FIPAV" class="circuit-block__sub" style="color:#0e76c7;font-weight:800;">
-                Vedi tutte (${upcomingFipavCount}) →
+                Tutte (${upcomingFipavCount}) →
               </a>
             </div>
-            <div class="matches-grid matches-grid--3col">
-              ${fipavNext.map((m) => renderMatchCard(m, now)).join('')}
+            <div class="matches-grid matches-grid--3col matches-grid--collapsible" id="fipav-home-grid">
+              ${fipavNext.map((m, idx) => renderMatchCard(m, now, idx >= 3)).join('')}
             </div>
+            ${
+              fipavNext.length > 3
+                ? `<button type="button" class="btn-mobile-more" id="btn-expand-fipav" data-closed-label="Mostra altre ${fipavNext.length - 3} gare FIPAV ▾">
+                     Mostra altre ${fipavNext.length - 3} gare FIPAV ▾
+                   </button>`
+                : ''
+            }
           </div>
         `;
       }
@@ -374,11 +386,11 @@ function initHomePage(club, matchesData) {
                 <h3 class="circuit-block__title">Prossime Gare Campionati AICS</h3>
               </div>
               <a href="calendario.html?fed=AICS" class="circuit-block__sub" style="color:#dc2626;font-weight:800;">
-                Vedi tutte (${upcomingAicsCount}) →
+                Tutte (${upcomingAicsCount}) →
               </a>
             </div>
             <div class="matches-grid matches-grid--3col">
-              ${aicsNext.map((m) => renderMatchCard(m, now)).join('')}
+              ${aicsNext.map((m) => renderMatchCard(m, now, false)).join('')}
             </div>
           </div>
         `;
@@ -572,8 +584,20 @@ function initHomePage(club, matchesData) {
       .join('');
   }
 
-  // Click delegato per download singolo .ics
+  // Click delegato per download singolo .ics ed espansione lista mobile FIPAV
   document.addEventListener('click', (e) => {
+    const expandBtn = e.target.closest('#btn-expand-fipav');
+    if (expandBtn) {
+      const grid = document.getElementById('fipav-home-grid');
+      if (grid) {
+        const expanded = grid.classList.toggle('is-expanded');
+        expandBtn.textContent = expanded
+          ? 'Mostra meno gare FIPAV ▴'
+          : expandBtn.dataset.closedLabel || 'Mostra altre gare FIPAV ▾';
+      }
+      return;
+    }
+
     const btn = e.target.closest('.js-ics-single');
     if (!btn) return;
     const match = matchesById.get(btn.dataset.matchId);

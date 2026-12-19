@@ -1899,6 +1899,557 @@ button {
   color: var(--text-500);
 }
 
+.match-card__inline-dt {
+  display: none;
+}
+
+.lbl-cal-short {
+  display: none;
+}
+
+.btn-mobile-more {
+  display: none;
+}
+
+/* ==========================================================================
+   Ottimizzazione Compatta per Smartphone (< 640px) — Stile App Sportiva
+   Lascia INVARIATA la versione PC / Tablet (>= 640px)
+   ========================================================================== */
+@media (max-width: 639px) {
+  :root {
+    --header-height: 56px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  /* Nasconde la topbar ridondante su smartphone per guadagnare subito spazio verticale */
+  .topbar {
+    display: none;
+  }
+
+  .brand__logo {
+    height: 32px;
+  }
+
+  .brand__sub {
+    font-size: 0.7rem;
+  }
+
+  .brand__city {
+    font-size: 0.62rem;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .btn-ig-header {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+
+  /* Hero molto più snello: mostra subito le partite nella prima schermata */
+  .hero-matchcenter {
+    padding: 12px 0 22px;
+  }
+
+  .hero__intro {
+    margin-bottom: 10px;
+  }
+
+  .hero__eyebrow {
+    font-size: 0.74rem;
+    padding: 2px 9px;
+    margin-bottom: 6px;
+  }
+
+  .hero__title {
+    font-size: 1.65rem;
+  }
+
+  .hero__subtitle,
+  .hero__title-row > div:last-child {
+    display: none;
+  }
+
+  /* Spotlight Prossima Gara compatto */
+  .spotlight-banner {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .spotlight__teams {
+    font-size: 1.18rem;
+  }
+
+  .spotlight__meta {
+    font-size: 0.78rem;
+    gap: 4px 10px;
+  }
+
+  .spotlight__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .spotlight__actions .btn {
+    min-height: 34px !important;
+    padding: 5px 8px !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Pannello Match Center compatto */
+  .match-center-panel {
+    padding: 11px;
+    border-radius: 14px;
+  }
+
+  .mc-toolbar {
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mc-toolbar__title {
+    font-size: 1.15rem;
+  }
+
+  .fed-tab {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 0.84rem;
+  }
+
+  .cat-chip {
+    min-height: 31px;
+    padding: 4px 11px;
+    font-size: 0.76rem;
+  }
+
+  .circuit-showcase {
+    gap: 14px;
+  }
+
+  .circuit-block__header {
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+  }
+
+  .circuit-block__title {
+    font-size: 1.02rem;
+  }
+
+  /* Match Card ultra-compatta (~50% altezza in meno: vedi 4-5 partite per schermata) */
+  .matches-grid {
+    gap: 8px;
+  }
+
+  .match-card {
+    padding: 9px 11px;
+    gap: 5px;
+    border-radius: 10px;
+  }
+
+  /* Nasconde il fascione grigio separato data/ora e lo porta sulla riga badge in alto */
+  .match-card__datetime {
+    display: none;
+  }
+
+  .match-card__inline-dt {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--navy-900);
+    white-space: nowrap;
+  }
+
+  .match-card__inline-dt strong {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: var(--red-600);
+  }
+
+  .circuit-pill {
+    font-size: 0.72rem;
+    padding: 1px 6px;
+  }
+
+  .cat-badge {
+    font-size: 0.76rem;
+    padding: 1px 6px;
+  }
+
+  .day-flag {
+    font-size: 0.68rem;
+    padding: 1px 6px;
+  }
+
+  .match-card__teams {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+
+  .match-card__team-home {
+    font-size: 0.74rem;
+  }
+
+  .match-card__vs {
+    font-size: 0.8rem;
+  }
+
+  .match-card__team-away {
+    font-size: 1.06rem;
+  }
+
+  .match-card__footer {
+    padding-top: 6px;
+    gap: 6px;
+  }
+
+  .match-card__venue {
+    font-size: 0.76rem;
+  }
+
+  .btn-card-action {
+    min-height: 28px;
+    padding: 3px 8px;
+    font-size: 0.73rem;
+  }
+
+  .lbl-cal-full {
+    display: none;
+  }
+
+  .lbl-cal-short {
+    display: inline;
+  }
+
+  /* Su mobile mostra inizialmente 3 gare FIPAV così sotto si vede subito anche il blocco AICS */
+  .matches-grid--collapsible:not(.is-expanded) .match-card--mobile-extra {
+    display: none;
+  }
+
+  .btn-mobile-more {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--surface-100);
+    border: 1px solid var(--silver-200);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--navy-800);
+    text-align: center;
+  }
+
+  .mc-bottom-bar {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .mc-bottom-bar .circuit-block__sub {
+    display: none;
+  }
+
+  .mc-bottom-bar .btn {
+    min-height: 38px !important;
+    padding: 7px 12px !important;
+    font-size: 0.88rem !important;
+    flex: 1;
+  }
+
+  /* Sezioni interne molto più compatte e scorrevoli */
+  .section {
+    padding: 26px 0;
+  }
+
+  .section-header {
+    margin-bottom: 14px;
+    gap: 4px;
+  }
+
+  .section-kicker {
+    font-size: 0.78rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .section-desc {
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+
+  /* Squadre in griglia a 2 colonne compatte (dimezza lo scorrimento verticale!) */
+  .teams-groups {
+    gap: 16px;
+  }
+
+  .team-group__title {
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+  }
+
+  .teams-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .team-card {
+    padding: 10px;
+    gap: 8px;
+    border-radius: 10px;
+  }
+
+  .team-card__code {
+    font-size: 1.25rem;
+  }
+
+  .team-card__name {
+    font-size: 0.98rem;
+    line-height: 1.1;
+  }
+
+  .team-card__meta {
+    font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .team-card__link {
+    min-height: 30px;
+    padding: 4px 8px;
+    font-size: 0.74rem;
+  }
+
+  /* La Società compatta */
+  .club-story-grid {
+    gap: 16px;
+  }
+
+  .club-logo-showcase {
+    padding: 16px 14px;
+  }
+
+  .club-logo-showcase img {
+    max-width: 155px;
+    margin-bottom: 8px;
+  }
+
+  .stats-row {
+    margin-top: 10px;
+    padding-top: 10px;
+  }
+
+  .stat-item__num {
+    font-size: 1.45rem;
+  }
+
+  .stat-item__label {
+    font-size: 0.66rem;
+  }
+
+  .club-story__text p {
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+  }
+
+  .club-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .club-pillar {
+    padding: 10px;
+  }
+
+  .club-pillar h3 {
+    font-size: 0.95rem;
+  }
+
+  .club-pillar p {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  /* Banner Instagram compatto */
+  .ig-banner {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .ig-banner__handle {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+  }
+
+  .ig-banner__title {
+    font-size: 1.4rem;
+    margin-top: 6px;
+  }
+
+  .ig-banner__desc {
+    font-size: 0.84rem;
+  }
+
+  .ig-features {
+    gap: 6px;
+  }
+
+  .ig-feature-card {
+    padding: 9px 11px;
+    gap: 10px;
+  }
+
+  .ig-feature-card__icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .ig-feature-card strong {
+    font-size: 0.95rem;
+  }
+
+  .ig-feature-card span {
+    font-size: 0.75rem;
+  }
+
+  /* Palestre snelle: nasconde la descrizione prolissa su mobile lasciando via e pulsante Maps */
+  .venues-grid {
+    gap: 10px;
+  }
+
+  .venue-card {
+    padding: 12px 14px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .venue-card__area {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+    margin-bottom: 4px;
+  }
+
+  .venue-card__title {
+    font-size: 1.18rem;
+  }
+
+  .venue-card__address {
+    font-size: 0.82rem;
+    margin-top: 3px;
+  }
+
+  .venue-card__desc {
+    display: none;
+  }
+
+  .venue-card__footer {
+    padding-top: 8px;
+  }
+
+  .venue-card__count {
+    font-size: 0.76rem;
+  }
+
+  /* Web App & Contatti compatti */
+  .pwa-box {
+    padding: 14px 12px;
+    gap: 12px;
+  }
+
+  .pwa-app-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .pwa-guide-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .pwa-guide-card__title {
+    font-size: 1.08rem;
+  }
+
+  .pwa-steps {
+    gap: 6px;
+  }
+
+  .pwa-steps li {
+    font-size: 0.82rem;
+  }
+
+  .contacts-grid {
+    gap: 8px;
+  }
+
+  .contact-card {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .contact-card__icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .contact-card__label {
+    font-size: 0.7rem;
+  }
+
+  .contact-card__value {
+    font-size: 0.88rem;
+  }
+
+  /* Pagina Calendario compatta su smartphone */
+  .page-hero {
+    padding: 16px 0 22px;
+  }
+
+  .filters-card {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .filters-grid .filter-field:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .filter-input,
+  .filter-select {
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 0.84rem;
+  }
+
+  .month-group {
+    margin-bottom: 18px;
+  }
+
+  .month-group__title {
+    font-size: 1.2rem;
+  }
+}
+
 /* ==========================================================================
    Media Queries (Tablet >= 640px & Desktop >= 992px)
    ========================================================================== */
