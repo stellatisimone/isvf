@@ -49,23 +49,22 @@ function getFipavLiveUrl(catCode, categoriesCfg = {}) {
   return `https://public.fipavonline.it/live?comi=${encodeURIComponent(comi)}`;
 }
 
-function getFipavStandingsUrl(catCode, categoriesCfg = {}) {
-  const cfg = categoriesCfg[catCode];
-  if (cfg && cfg.standingsUrl) return cfg.standingsUrl;
-  const comi = getFipavCommitteeCode(catCode, categoriesCfg);
-  return `https://public.fipavonline.it/campionati?comi=${encodeURIComponent(comi)}`;
-}
-
 /**
- * Il bottone "Live FIPAV" compare ESCLUSIVAMENTE per gare FIPAV attualmente in corso
- * (da 15 minuti prima dell'inizio fino a 2 ore e mezza dopo l'orario di gara).
- * Non compare mai per AICS, né per gare future, né per gare già terminate.
+ * Finestra temporale di gara in corso: da 15 minuti prima dell'inizio fino a 2h30 dopo.
  */
-function isFipavMatchLiveNow(match, now = new Date()) {
-  if (!match || match.federation !== 'FIPAV') return false;
+function isMatchInLiveWindow(match, now = new Date()) {
+  if (!match) return false;
   const startMs = new Date(match.datetime).getTime();
   const nowMs = now.getTime();
   return nowMs >= startMs - 15 * 60 * 1000 && nowMs <= startMs + 150 * 60 * 1000;
+}
+
+/**
+ * Il bottone "Live FIPAV" compare ESCLUSIVAMENTE per gare FIPAV attualmente in corso.
+ */
+function isFipavMatchLiveNow(match, now = new Date()) {
+  if (!match || match.federation !== 'FIPAV') return false;
+  return isMatchInLiveWindow(match, now);
 }
 
 /**
@@ -284,10 +283,13 @@ function initHomePage(club, matchesData) {
 
   // 1. Spotlight Prossima Gara
   const categoriesCfg = club.categories || {};
+  const youtubeStreamsUrl =
+    (club.social && club.social.youtubeUrl) || 'https://www.youtube.com/@isvf6364/streams';
   const spotlightEl = document.getElementById('next-match-spotlight');
   if (spotlightEl && upcoming.length > 0) {
     const nextMatch = upcoming[0];
     const rel = getRelativeDayBadge(nextMatch, now);
+    const showSpotYoutube = isMatchInLiveWindow(nextMatch, now);
     const showSpotLive = isFipavMatchLiveNow(nextMatch, now);
     const spotLiveUrl = showSpotLive ? getFipavLiveUrl(nextMatch.categoryCode, categoriesCfg) : '';
     const badgeLabel = seasonFinished
@@ -335,32 +337,36 @@ function initHomePage(club, matchesData) {
 
       <div class="spotlight__actions">
         ${
-          showSpotLive
+          showSpotYoutube
             ? `<a
-                href="${escapeHtml(spotLiveUrl)}"
+                href="${escapeHtml(youtubeStreamsUrl)}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--red"
                 style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
               >
-                <span class="live-dot live-dot--white" aria-hidden="true"></span>Live FIPAV
+                ▶ Diretta YouTube
+              </a>`
+            : ''
+        }
+        ${
+          showSpotLive
+            ? `<a
+                href="${escapeHtml(spotLiveUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--white"
+                style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+              >
+                <span class="live-dot" aria-hidden="true"></span>Live FIPAV
               </a>`
             : ''
         }
         <a
-          href="https://www.youtube.com/@isvf6364"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn ${showSpotLive ? 'btn--outline-light' : 'btn--red'}"
-          style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
-        >
-          ▶ Diretta YouTube
-        </a>
-        <a
           href="${escapeHtml(nextMatch.mapsUrl)}"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--outline-light"
+          class="btn ${showSpotYoutube || showSpotLive ? 'btn--outline-light' : 'btn--red'}"
           style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
         >
           Indicazioni Palestra
@@ -568,9 +574,7 @@ function initHomePage(club, matchesData) {
           <div class="teams-grid">
             ${items
               .map((item) => {
-                const hasFipav = item.feds.includes('FIPAV');
                 const onlyAics = item.feds.length === 1 && item.feds[0] === 'AICS';
-                const standingsUrl = hasFipav ? getFipavStandingsUrl(item.code, categoriesCfg) : '';
                 const fedsBadges = item.feds
                   .map(
                     (f) =>
@@ -603,23 +607,9 @@ function initHomePage(club, matchesData) {
 
                     <div class="team-card__actions">
                       <a href="calendario.html?cat=${encodeURIComponent(item.code)}" class="team-card__link">
-                        <span>Calendario (${item.totalHome})</span>
+                        <span>Calendario squadra (${item.totalHome})</span>
                         <span>→</span>
                       </a>
-                      ${
-                        hasFipav
-                          ? `<a
-                              href="${escapeHtml(standingsUrl)}"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              class="team-card__link team-card__link--standings"
-                              aria-label="Classifica FIPAV per ${escapeHtml(item.name)}"
-                            >
-                              <span>Classifica</span>
-                              <span>↗</span>
-                            </a>`
-                          : ''
-                      }
                     </div>
                   </article>
                 `;

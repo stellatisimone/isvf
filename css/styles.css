@@ -1035,30 +1035,26 @@ button {
 }
 
 .btn-card-action--live {
-  background: var(--red-600);
-  color: var(--white);
-  border-color: var(--red-600);
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+  background: var(--white);
+  color: var(--navy-900);
+  border: 1.5px solid var(--navy-800);
+  box-shadow: 0 2px 6px rgba(7, 30, 70, 0.12);
 }
 
 .btn-card-action--live:hover {
-  background: var(--red-700);
-  border-color: var(--red-700);
+  background: var(--navy-900);
+  border-color: var(--navy-900);
   color: var(--white);
 }
 
 .live-dot {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--red-600);
   display: inline-block;
   flex-shrink: 0;
   animation: pulseDot 1.4s infinite;
-}
-
-.live-dot--white {
-  background: #ffffff;
 }
 
 .mc-bottom-bar {
@@ -1111,6 +1107,18 @@ button {
 .btn--red:hover {
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(220, 38, 38, 0.45);
+}
+
+.btn--white {
+  background: var(--white);
+  color: var(--navy-900);
+  border: 1px solid var(--white);
+  box-shadow: 0 6px 16px rgba(4, 16, 41, 0.22);
+}
+
+.btn--white:hover {
+  background: var(--surface-100);
+  transform: translateY(-1px);
 }
 
 .btn--outline-light {
