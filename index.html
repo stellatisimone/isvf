@@ -6,13 +6,13 @@
   <title>ISVF — Isola Sacra Volley Fiumicino | Prossime Partite FIPAV &amp; AICS</title>
   <meta
     name="description"
-    content="Sito ufficiale ISVF - Isola Sacra Volley Fiumicino. Scopri tutte le prossime partite in casa FIPAV e AICS, le squadre, le palestre a Fiumicino e i contatti della società."
+    content="Sito ufficiale ISVF - Isola Sacra Volley Fiumicino. Scopri tutte le prossime partite in casa e in trasferta FIPAV e AICS, le squadre, le palestre e i contatti della società."
   />
   <meta name="theme-color" content="#071e46" />
   <meta property="og:title" content="ISVF — Isola Sacra Volley Fiumicino" />
   <meta
     property="og:description"
-    content="Tutte le prossime partite casalinghe FIPAV e AICS, le squadre e le palestre di Fiumicino."
+    content="Tutte le prossime partite in casa e in trasferta FIPAV e AICS, le squadre e le palestre di ISVF Fiumicino."
   />
   <meta property="og:image" content="logo_ISVF.png" />
   <meta property="og:locale" content="it_IT" />
@@ -33,7 +33,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body data-page="home">
   <!-- Barra Superiore -->
@@ -200,7 +200,7 @@
         <div class="hero__intro">
           <div class="hero__eyebrow">
             <span class="hero__eyebrow-dot"></span>
-            <span>Stagione <span class="js-season-label">2026/2027</span> • Gare Casalinghe Fiumicino</span>
+            <span>Stagione <span class="js-season-label">2026/2027</span> • Calendario Gare Casa &amp; Trasferta</span>
           </div>
           <div class="hero__title-row">
             <div>
@@ -208,7 +208,7 @@
                 Prossime Partite <span class="hero__title-accent">FIPAV &amp; AICS</span>
               </h1>
               <p class="hero__subtitle">
-                Tutti gli appuntamenti in casa delle formazioni <strong>ISVF</strong> nei palazzetti di Fiumicino: vieni a sostenere le nostre squadre!
+                Tutti gli appuntamenti in casa e in trasferta delle formazioni <strong>ISVF</strong> nei campionati FIPAV e AICS: segui e sostieni le nostre squadre!
               </p>
             </div>
             <div>
@@ -230,8 +230,13 @@
         <div class="match-center-panel">
           <div class="mc-toolbar">
             <div class="mc-toolbar__top">
-              <div class="mc-toolbar__heading">
-                <h2 class="mc-toolbar__title">In Campo a Fiumicino</h2>
+              <div class="mc-toolbar__heading" style="flex-wrap:wrap;gap:10px;">
+                <h2 class="mc-toolbar__title">Prossimi Impegni</h2>
+                <div class="loc-filter-group" role="group" aria-label="Filtra Casa o Trasferta">
+                  <button type="button" class="loc-filter-btn is-active" data-loc="ALL">Tutte</button>
+                  <button type="button" class="loc-filter-btn" data-loc="HOME">🏠 In Casa</button>
+                  <button type="button" class="loc-filter-btn" data-loc="AWAY">🚌 Trasferta</button>
+                </div>
               </div>
 
               <!-- Tabs Circuito FIPAV / AICS -->
@@ -279,7 +284,7 @@
 
           <div class="mc-bottom-bar">
             <span class="circuit-block__sub" id="mc-summary-text">
-              Orari e impianti ufficiali delle gare casalinghe ISVF a Fiumicino.
+              Orari e impianti ufficiali delle gare ISVF in casa e in trasferta.
             </span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn btn--outline-navy js-install-webapp" style="min-height:44px;padding:8px 14px;font-size:0.95rem;">
@@ -301,7 +306,7 @@
           <span class="section-kicker">Stagione Sportiva <span class="js-season-label">2026/2027</span></span>
           <h2 class="section-title">Le Nostre Squadre</h2>
           <p class="section-desc">
-            Dalle serie regionali FIPAV fino al settore giovanile e ai campionati AICS: tocca una squadra per vedere tutte le sue gare in casa e salvarle sul telefono.
+            Dalle serie regionali FIPAV fino al settore giovanile e ai campionati AICS: tocca una squadra per vedere tutte le sue gare in casa e in trasferta e salvarle sul telefono.
           </p>
         </div>
 
@@ -326,12 +331,12 @@
                 <div class="stat-item__label">Squadre</div>
               </div>
               <div class="stat-item">
-                <div class="stat-item__num stat-item__num--red" id="stat-matches-count">108</div>
-                <div class="stat-item__label">Gare in Casa</div>
+                <div class="stat-item__num stat-item__num--red" id="stat-matches-count">214</div>
+                <div class="stat-item__label">Gare Stagionali</div>
               </div>
               <div class="stat-item">
                 <div class="stat-item__num" id="stat-venues-count">3</div>
-                <div class="stat-item__label">Impianti</div>
+                <div class="stat-item__label">Impianti Casa</div>
               </div>
             </div>
           </div>
@@ -456,10 +461,10 @@
     <section class="section" id="palestre">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Dove Giochiamo a Fiumicino</span>
+          <span class="section-kicker">Dove Giochiamo in Casa a Fiumicino</span>
           <h2 class="section-title">Le Nostre Palestre</h2>
           <p class="section-desc">
-            Gli impianti delle gare casalinghe ISVF sul territorio di Fiumicino, con navigazione diretta Google Maps dallo smartphone.
+            I 3 impianti di Fiumicino dove le formazioni ISVF disputano le gare casalinghe, con navigazione diretta Google Maps dallo smartphone.
           </p>
         </div>
 
@@ -703,6 +708,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=6"></script>
+  <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

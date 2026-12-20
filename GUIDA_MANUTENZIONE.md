@@ -1,76 +1,49 @@
 # Guida di Manutenzione e Aggiornamento — Sito & Web App ISVF
 
-Questa guida spiega passo-passo come aggiornare il calendario delle partite del sito **https://stellatisimone.github.io/isvf/** sia dal computer principale sia da **qualsiasi altro PC** (Linux, Mac o Windows).
-
-> **IMPORTANTE — Nota sulla Privacy su GitHub**
-> Per usare gratuitamente GitHub Pages il repository `stellatisimone/isvf` è **Pubblico** (*Public*):
-> - Qualsiasi file `.csv` copiato in questa cartella è **bloccato automaticamente da `.gitignore` (`*.csv`)**, quindi i nomi dei refertisti, le matricole e le note interne **NON vengono mai caricati su GitHub** (online va soltanto `data/matches.json` con le sole prime 5 colonne pubbliche).
-> - Questo file `.md` non compare sul sito web dei tifosi, ma essendo nel codice del repository pubblico **non scrivere mai qui dentro password, token o link riservati** (se vuoi salvare su GitHub appunti o link privati del club, crea un repository separato impostato su **Private** oppure un *Secret Gist* su https://gist.github.com).
+Questa guida spiega passo-passo come aggiornare il calendario completo delle partite (**Casa + Trasferta**, **FIPAV + AICS**) del sito **https://stellatisimone.github.io/isvf/** sia dal computer principale sia da **qualsiasi altro PC**.
 
 ---
 
-## Caso A — Aggiornare le partite dal PC già configurato (quotidiano)
+## Caso A — Aggiornare i calendari dal PC già configurato
 
-1. Esporta il foglio delle partite in formato **`.csv`** e copialo dentro la cartella del progetto (`/home/simonestellati/Documents/ISVF`), sovrascrivendo il vecchio CSV.
-2. Apri il terminale nella cartella ed esegui **questo unico comando**:
+Il sito non usa più il vecchio file CSV dei refertisti: estrae tutto in autonomia dalla cartella **`calendari/`**!
+
+1. Scarica o aggiorna i file ufficiali nelle rispettive sottocartelle:
+   - **`calendari/FIPAV/`** → i PDF dei gironi stampati/salvati da *FIPAV Online* (il nome del file indica la sigla della squadra, es. `CM.pdf`, `CF.pdf`, `DF.pdf`, `1DM.pdf`, `19F.pdf`, `17MA.pdf`, `17FA.pdf`, `17FB.pdf`, `15M.pdf`, `13M.pdf`, o eventuali nuove categorie come `14F.pdf`);
+   - **`calendari/AICS/`** → i file Excel `.xls` / `.xlsx` (o `.csv`) inviati da AICS Roma.
+2. Apri il terminale nella cartella del progetto ed esegui:
    ```bash
    ./aggiorna.sh --pubblica
    ```
 3. **Fatto!** Lo script:
-   - legge **solo le prime 5 colonne** (`Partita`, `Campionato`, `Data`, `Orario Gara`, `Palestra`) scartando tutte le colonne successive;
-   - riconosce automaticamente anche eventuali **nuove categorie extra** (es. `14F:`, `16M:`, `2DF:`, `MISTO:`, ecc.) o nuove palestre;
-   - aggiorna `data/matches.json` e invia la modifica a GitHub.
-4. Dopo circa **40–60 secondi**, il sito **https://stellatisimone.github.io/isvf/** e la **Web App ISVF** installata sui telefoni mostreranno le nuove partite.
-
-*(Se vuoi prima controllare il risultato sul tuo computer senza pubblicare subito online, lancia solo `./aggiorna.sh` e apri `python3 -m http.server 8085` su `http://localhost:8085`).*
+   - estrae automaticamente tutte le partite delle squadre **ISVF** (**Casa + Trasferta**), il **Numero Gara**, l'indirizzo di tutte le palestre (anche in trasferta per **Google Maps** e **+ Calendario `.ics`**) e il link diretto alla pagina ufficiale del **Girone FIPAV**;
+   - genera un file riepilogativo locale **`calendari/partite_estratte.csv`** che puoi aprire in Excel per controllo;
+   - aggiorna `data/matches.json` e pubblica online su **https://stellatisimone.github.io/isvf/** (i PDF/XLS pesanti restano solo sul tuo PC grazie a `.gitignore`, così l'invio impiega 2 secondi).
 
 ---
 
-## Caso B — Aggiornare il sito da un ALTRO computer (Linux, Mac o Windows)
+## Caso B — Aggiornare il sito da un ALTRO computer
 
-Puoi gestire il sito da qualsiasi altro computer su cui siano installati **Git** e **Python 3**.
+Requisiti sul nuovo computer: **Git**, **Python 3**, `pdftotext` (*poppler-utils*) per i PDF FIPAV e *LibreOffice* (oppure salvare gli Excel AICS in `.csv`).
 
-### 1. Solo la prima volta sul nuovo PC (scaricare il progetto)
-Apri il terminale (su Windows usa *Git Bash* o *PowerShell*) ed esegui:
-
-- **Se hai collegato la chiave SSH del nuovo PC su GitHub** (https://github.com/settings/ssh/new):
-  ```bash
-  git clone git@github.com:stellatisimone/isvf.git
-  cd isvf
-  ```
-- **Oppure tramite HTTPS standard** (il browser ti chiederà il login GitHub al primo invio):
-  ```bash
-  git clone https://github.com/stellatisimone/isvf.git
-  cd isvf
-  ```
-
-### 2. Ogni volta che devi aggiornare le partite da quel PC
-1. Apri il terminale nella cartella `isvf` e scarica eventuali modifiche fatte da altri PC:
+1. **Solo la prima volta sul nuovo PC**:
+   ```bash
+   git clone https://github.com/stellatisimone/isvf.git
+   cd isvf
+   mkdir -p calendari/FIPAV calendari/AICS
+   ```
+2. **Ogni volta che devi aggiornare i calendari**:
    ```bash
    git pull
+   # Copia i PDF in calendari/FIPAV/ e i file AICS in calendari/AICS/
+   ./aggiorna.sh --pubblica
    ```
-2. Copia nella cartella `isvf` il file `.csv` aggiornato delle partite.
-3. Pubblica l'aggiornamento:
-   - **Su Linux / Mac / Git Bash (Windows)**:
-     ```bash
-     ./aggiorna.sh --pubblica
-     ```
-   - **Su PowerShell / Prompt di Windows (se non usi Bash)**:
-     ```powershell
-     python scripts/build_data.py
-     git add data/matches.json
-     git commit -m "Aggiornamento calendario partite ISVF"
-     git push
-     ```
 
 ---
 
-## Caso C — Modificare indirizzi palestre, email o link social
+## Caso C — Modificare indirizzi palestre casalinghe, email o link social
 
-Tutti i dati generali della società (indirizzi e link Google Maps delle palestre, email di contatto, link Instagram, nomi estesi delle categorie) si trovano in un unico file semplice da modificare con qualsiasi editor di testo:
-- `data/club.json`
-
-Dopo aver modificato `data/club.json`, lancia:
+Tutti i dati generali della società si trovano in `data/club.json`. Dopo averlo modificato:
 ```bash
 ./aggiorna.sh
 git add data/club.json data/matches.json

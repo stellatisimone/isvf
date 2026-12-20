@@ -30,16 +30,23 @@ function buildVEvent(match) {
   const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
   const stamp = new Date();
 
-  const summary = `[${match.federation}] ${match.categoryShort}: ${match.homeTeam} vs ${match.awayTeam}`;
+  const locTag = match.isHome ? 'IN CASA' : 'TRASFERTA';
+  const garaTag = match.matchNumber ? `Gara #${match.matchNumber}` : '';
+  const summary = `[${match.federation} • ${locTag}] ${match.categoryShort}: ${match.homeTeam} vs ${match.awayTeam}`;
   const location = `${match.venueFullName}, ${match.venueAddress}`;
-  const description = [
-    `Campionato ${match.federation} - ${match.categoryName}`,
+  const descLines = [
+    `Campionato ${match.federation} - ${match.categoryName}${garaTag ? ' (' + garaTag + ')' : ''}`,
+    `Sede: ${locTag}`,
     `${match.homeTeam} vs ${match.awayTeam}`,
     `Palestra: ${match.venueFullName} (${match.venueAddress})`,
     `Mappa Google Maps: ${match.mapsUrl}`,
-    `Dirette YouTube ISVF: https://www.youtube.com/@isvf6364/streams`,
-    `Instagram ISVF: https://www.instagram.com/isvf_isolasacravolleyfiumicino/`,
-  ].join('\n');
+  ];
+  if (match.gironeUrl) {
+    descLines.push(`Pagina Girone FIPAV: ${match.gironeUrl}`);
+  }
+  descLines.push(`Dirette YouTube ISVF: https://www.youtube.com/@isvf6364/streams`);
+  descLines.push(`Instagram ISVF: https://www.instagram.com/isvf_isolasacravolleyfiumicino/`);
+  const description = descLines.join('\n');
 
   return [
     'BEGIN:VEVENT',

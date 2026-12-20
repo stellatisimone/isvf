@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calendario Partite in Casa | ISVF Fiumicino</title>
+  <title>Calendario Completo Partite | ISVF Fiumicino</title>
   <meta
     name="description"
-    content="Calendario completo delle partite casalinghe FIPAV e AICS di ISVF - Isola Sacra Volley Fiumicino. Filtra per squadra, circuito o palestra e scarica gli orari sul telefono."
+    content="Calendario completo delle partite in casa e in trasferta FIPAV e AICS di ISVF - Isola Sacra Volley Fiumicino. Filtra per squadra, circuito, sede o palestra e scarica gli orari sul telefono."
   />
   <meta name="theme-color" content="#071e46" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -24,7 +24,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=6" />
+  <link rel="stylesheet" href="css/styles.css?v=7" />
 </head>
 <body data-page="calendar">
   <!-- Barra Superiore -->
@@ -171,7 +171,7 @@
       <div class="container">
         <div class="hero__eyebrow">
           <span class="hero__eyebrow-dot"></span>
-          <span>Stagione <span class="js-season-label">2026/2027</span> • Tutte le Gare in Casa</span>
+          <span>Stagione <span class="js-season-label">2026/2027</span> • Tutte le Gare Casa &amp; Trasferta</span>
         </div>
         <h1 class="hero__title">
           Calendario Completo <span class="hero__title-accent">ISVF</span>
@@ -203,6 +203,15 @@
                 <option value="ALL">Tutti (FIPAV + AICS)</option>
                 <option value="FIPAV">Solo FIPAV</option>
                 <option value="AICS">Solo AICS</option>
+              </select>
+            </div>
+
+            <div class="filter-field">
+              <label for="cal-loc">Casa / Trasferta</label>
+              <select id="cal-loc" class="filter-select">
+                <option value="ALL">Casa + Trasferta</option>
+                <option value="HOME">🏠 Solo in Casa</option>
+                <option value="AWAY">🚌 Solo in Trasferta</option>
               </select>
             </div>
 
@@ -264,6 +273,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=6"></script>
+  <script type="module" src="js/app.js?v=7"></script>
 </body>
 </html>

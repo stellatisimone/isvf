@@ -1,5 +1,8 @@
-# PRIVACY: non caricare MAI online nessun file CSV grezzo (potrebbe contenere colonne refertisti/note)
+# PRIVACY & LEGGEREZZA REPO: non caricare file CSV grezzi o i PDF/XLS pesanti dei calendari su Git
 *.csv
+calendari/**/*.pdf
+calendari/**/*.xls
+calendari/**/*.xlsx
 
 # File temporanei di sistema e Python
 __pycache__/

@@ -29,6 +29,7 @@
       "fullName": "Palestra I.I.S. Paolo Baffi",
       "address": "Via Gennaro Maffettone, 00054 Fiumicino (RM)",
       "area": "Fiumicino / Isola Sacra",
+      "isClubVenue": true,
       "description": "Casa delle serie regionali (Serie C Maschile, Serie C Femminile, Serie D Femminile), della 1ª Divisione e delle principali categorie agonistiche giovanili.",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Palestra+Paolo+Baffi+Via+Gennaro+Maffettone+Fiumicino"
     },
@@ -38,7 +39,8 @@
       "fullName": "Palestra Plesso Parco Leonardo (I.C. G.B. Grassi)",
       "address": "Via Varsavia 11-13, 00054 Fiumicino (RM)",
       "area": "Parco Leonardo",
-      "description": "Impianto di riferimento per l'Under 19 Femminile, i campionati promozionali AICS e le gare serali del settore agonistico.",
+      "isClubVenue": true,
+      "description": "Impianto di riferimento per l'Under 19 Femminile, i campionati promozionali AICS e le gare del settore agonistico.",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Via+Varsavia+11,+00054+Fiumicino+RM"
     },
     "S.E. MADONNELLA": {
@@ -47,6 +49,7 @@
       "fullName": "S.E. Madonnella - I.C. G.B. Grassi",
       "address": "Via della Scafa, 175 - Isola Sacra, 00054 Fiumicino (RM)",
       "area": "Isola Sacra",
+      "isClubVenue": true,
       "description": "Cuore pulsante del vivaio giovanile Under 13 e dei campionati giovanili Under 15 e Under 17 del circuito AICS e FIPAV.",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Via+della+Scafa+175,+Isola+Sacra,+00054+Fiumicino+RM"
     }
@@ -103,24 +106,27 @@
       "group": "Settore Giovanile",
       "gender": "Femminile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 5
     },
-    "17M": {
-      "code": "17M",
-      "name": "Under 17 Maschile",
+    "17MA": {
+      "code": "17MA",
+      "name": "Under 17 Maschile Elite",
       "shortLabel": "Under 17 M",
       "group": "Settore Giovanile",
       "gender": "Maschile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 6
     },
-    "17F": {
-      "code": "17F",
-      "name": "Under 17 Femminile",
-      "shortLabel": "Under 17 F",
+    "17FA": {
+      "code": "17FA",
+      "name": "Under 17 Femminile Elite",
+      "shortLabel": "Under 17 F (A)",
       "group": "Settore Giovanile",
       "gender": "Femminile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 7
     },
     "17FB": {
@@ -130,6 +136,7 @@
       "group": "Settore Giovanile",
       "gender": "Femminile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 8
     },
     "15M": {
@@ -139,6 +146,7 @@
       "group": "Settore Giovanile",
       "gender": "Maschile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 9
     },
     "15FA": {
@@ -166,6 +174,7 @@
       "group": "Settore Giovanile",
       "gender": "Maschile",
       "tier": "Giovanile",
+      "fipavCommittee": "12060",
       "order": 12
     }
   }
