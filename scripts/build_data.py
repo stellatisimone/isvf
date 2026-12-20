@@ -185,12 +185,20 @@ def infer_category_info(cat_code: str) -> dict:
     }
 
 
-def resolve_venue(raw_impianto: str, is_home: bool, club_venues: dict) -> dict:
+def balance_parens(s: str) -> str:
+    if s.count("(") > s.count(")"):
+        return s + ")" * (s.count("(") - s.count(")"))
+    return s
+
+
+def resolve_venue(
+    raw_impianto: str, is_home: bool, club_venues: dict, federation: str = "FIPAV"
+) -> dict:
     """
     Riconosce i 3 impianti casalinghi ISVF di Fiumicino (normalizzandoli alle schede di club.json)
     e formatta in modo pulito e preciso qualsiasi impianto ospite per le trasferte!
     """
-    imp_clean = clean_spaces(raw_impianto)
+    imp_clean = balance_parens(clean_spaces(raw_impianto))
     imp_up = imp_clean.upper()
 
     # Riconoscimento dei 3 impianti casalinghi ISVF a Fiumicino
@@ -234,16 +242,10 @@ def resolve_venue(raw_impianto: str, is_home: bool, club_venues: dict) -> dict:
     # Formato AICS tipico:  "Ostia - Viale Vega, 99 - SMS Caio Duilio"
     parts = [clean_spaces(p) for p in imp_clean.split(" - ") if clean_spaces(p)]
     if len(parts) >= 3:
-        # Se il primo pezzo è una città breve (stile AICS: "Roma - Via ... - Scuola ...")
-        first_is_city = not any(
-            kw in parts[0].upper()
-            for kw in ("PAL", "I.C", "IC ", "I.I.S", "IIS", "S.M", "S.E", "L.S", "SCUOLA", "PALLONE", "CENTRO", "ORATORIO", "IST")
-        ) and any(kw in parts[1].upper() for kw in ("VIA", "V.LE", "VIALE", "PIAZZA", "LARGO", "CIRCONV", "LOC"))
-
-        if first_is_city:
+        if federation.upper() == "AICS":
             city = parts[0].title()
-            street = parts[1]
-            gym_name = parts[2]
+            street = ", ".join(parts[1:-1])
+            gym_name = parts[-1]
         else:
             gym_name = parts[0].title()
             city = parts[-1].title()
@@ -251,9 +253,9 @@ def resolve_venue(raw_impianto: str, is_home: bool, club_venues: dict) -> dict:
 
         short_display = f"{gym_name} ({city})"
         if len(short_display) > 38:
-            short_display = f"{gym_name[:26].rstrip()}… ({city})"
-        full_address = f"{street}, {city}"
-        full_name = gym_name
+            short_display = f"{balance_parens(gym_name[:25].rstrip())}… ({city})"
+        full_address = balance_parens(f"{street}, {city}")
+        full_name = balance_parens(gym_name)
     elif len(parts) == 2:
         full_name = parts[0].title()
         full_address = parts[1]
@@ -412,26 +414,12 @@ def parse_fipav_pdf(pdf_path: Path, club_venues: dict) -> tuple[str, list[dict]]
                     j += 1
                     continue
 
-                # Riga IMPIANTO
-                if "IMPIANTO" in ntexts:
-                    impianto_y_anchor = nrow["gy"]
+                # Riga IMPIANTO o riga font piccolo (<= 10.3px) dell'indirizzo subito sopra/sotto l'etichetta IMPIANTO
+                avg_h = sum(w["y1"] - w["y0"] for w in nrow["words"]) / len(nrow["words"])
+                if "IMPIANTO" in ntexts or (avg_h <= 10.3 and not home_words and not away_words):
                     for w in nrow["words"]:
                         if w["text"] != "IMPIANTO":
                             impianto_words.append(w["text"])
-                    j += 1
-                    continue
-
-                # Eventuale seconda riga lunga dell'IMPIANTO (font piccolo <= 10.3px subito sotto IMPIANTO)
-                avg_h = sum(w["y1"] - w["y0"] for w in nrow["words"]) / len(nrow["words"])
-                if (
-                    impianto_y_anchor is not None
-                    and 0 < (nrow["gy"] - impianto_y_anchor) <= 13.5
-                    and avg_h <= 10.3
-                    and not home_words
-                    and not away_words
-                ):
-                    for w in nrow["words"]:
-                        impianto_words.append(w["text"])
                     j += 1
                     continue
 
@@ -460,7 +448,7 @@ def parse_fipav_pdf(pdf_path: Path, club_venues: dict) -> tuple[str, list[dict]]
 
             if home_is_isvf or away_is_isvf:
                 is_home = home_is_isvf
-                v_info = resolve_venue(impianto_str, is_home, club_venues)
+                v_info = resolve_venue(impianto_str, is_home, club_venues, federation="FIPAV")
                 extracted.append(
                     {
                         "date_obj": d_obj,
@@ -583,7 +571,7 @@ def parse_aics_rows_from_csv(
 
         cat_code = normalize_cat_code(cat_raw or fallback_code)
         is_home = a_isvf
-        v_info = resolve_venue(campo, is_home, club_venues)
+        v_info = resolve_venue(campo, is_home, club_venues, federation="AICS")
 
         extracted.append(
             {

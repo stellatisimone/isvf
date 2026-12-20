@@ -123,25 +123,51 @@ function formatCountdownText(match, now = new Date()) {
   return `Fischio d'inizio tra ${mins} minuti`;
 }
 
-function renderGaraBadge(match) {
-  if (!match.matchNumber && !match.gironeUrl) return '';
-  const label = match.matchNumber ? `Gara #${escapeHtml(match.matchNumber)}` : 'Girone FIPAV';
-  if (match.gironeUrl) {
-    return `<a href="${escapeHtml(match.gironeUrl)}" target="_blank" rel="noopener noreferrer" class="gara-link" title="Apri pagina ufficiale del girone su FIPAV Online">${label} ↗</a>`;
+/**
+ * Tasto UNIFICATO Numero Gara / Live Score FIPAV:
+ * - Se la gara FIPAV è IN CORSO: diventa il bottone "🔴 Live FIPAV #6520" (apre il Live Score del comitato)
+ * - Se la gara FIPAV NON è in corso: è il bottone "Gara #356 ↗" (apre la pagina ufficiale del Girone FIPAV)
+ * - Per gare AICS: mostra l'etichetta statica "Gara #95"
+ */
+function renderFusedGaraControl(match, now = new Date(), categoriesCfg = {}) {
+  const showLiveFipav = isFipavMatchLiveNow(match, now);
+  const num = match.matchNumber ? `#${escapeHtml(match.matchNumber)}` : '';
+
+  if (showLiveFipav) {
+    const liveUrl = getFipavLiveUrl(match.categoryCode, categoriesCfg);
+    const liveText = num ? `Live ${num}` : 'Live FIPAV';
+    return `<a
+      href="${escapeHtml(liveUrl)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="gara-btn gara-btn--live"
+      aria-label="Segui il Live Score FIPAV ${num}"
+      title="Partita in corso: apri Live Score FIPAV"
+    ><span class="live-dot" aria-hidden="true"></span>${liveText}</a>`;
   }
-  return `<span class="gara-link">${label}</span>`;
+
+  if (!match.matchNumber && !match.gironeUrl) return '';
+  const label = num ? `Gara ${num}` : 'Girone FIPAV';
+  if (match.gironeUrl) {
+    return `<a
+      href="${escapeHtml(match.gironeUrl)}"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="gara-btn"
+      title="Apri pagina ufficiale del girone su FIPAV Online"
+    >${label} ↗</a>`;
+  }
+  return `<span class="gara-btn gara-btn--static">${label}</span>`;
 }
 
 function renderMatchCard(match, now = new Date(), mobileExtra = false, categoriesCfg = {}) {
   const isAics = match.federation === 'AICS';
   const relBadge = getRelativeDayBadge(match, now);
-  const showLiveFipav = isFipavMatchLiveNow(match, now);
-  const liveFipavUrl = showLiveFipav ? getFipavLiveUrl(match.categoryCode, categoriesCfg) : '';
   const myTeam = match.isHome ? match.homeTeam : match.awayTeam;
   const opponentTeam = match.isHome ? match.awayTeam : match.homeTeam;
   const locBadge = match.isHome
-    ? `<span class="loc-pill loc-pill--home">🏠 Casa</span>`
-    : `<span class="loc-pill loc-pill--away">🚌 Trasferta</span>`;
+    ? `<span class="loc-pill loc-pill--home"><span class="loc-lbl-full">🏠 Casa</span><span class="loc-lbl-short">🏠 Casa</span></span>`
+    : `<span class="loc-pill loc-pill--away"><span class="loc-lbl-full">🚌 Trasferta</span><span class="loc-lbl-short">🚌 Trasf.</span></span>`;
 
   const cardClasses = [
     'match-card',
@@ -154,31 +180,34 @@ function renderMatchCard(match, now = new Date(), mobileExtra = false, categorie
 
   const pillClass = isAics ? 'circuit-pill--aics' : 'circuit-pill--fipav';
   const weekdayShort = match.weekday.slice(0, 3);
+  const shortCat = match.categoryShort || match.categoryName;
 
   return `
     <article class="${cardClasses}">
       <div class="match-card__top">
         <div class="match-card__badges">
           <span class="circuit-pill ${pillClass}">${escapeHtml(match.federation)}</span>
-          <span class="cat-badge" title="${escapeHtml(match.categoryName)}">${escapeHtml(match.categoryName)}</span>
+          <span class="cat-badge" title="${escapeHtml(match.categoryName)}">
+            <span class="cat-lbl-full">${escapeHtml(match.categoryName)}</span>
+            <span class="cat-lbl-short">${escapeHtml(shortCat)}</span>
+          </span>
           ${locBadge}
-          ${renderGaraBadge(match)}
-          ${
-            relBadge
-              ? `<span class="day-flag ${relBadge.cls}">${escapeHtml(relBadge.label)}</span>`
-              : ''
-          }
         </div>
-        <span class="match-card__inline-dt">
-          ${escapeHtml(weekdayShort)} ${match.day} ${escapeHtml(match.monthShort)} • <strong>${escapeHtml(match.time)}</strong>
-        </span>
+        ${
+          relBadge
+            ? `<span class="day-flag ${relBadge.cls}">${escapeHtml(relBadge.label)}</span>`
+            : ''
+        }
       </div>
 
       <div class="match-card__datetime">
-        <span class="match-card__date">
-          ${escapeHtml(weekdayShort)} ${match.day} ${escapeHtml(match.monthShort)} ${match.year}
-        </span>
-        <span class="match-card__time">Ore ${escapeHtml(match.time)}</span>
+        <div class="match-card__dt-left">
+          <span class="match-card__date">
+            ${escapeHtml(weekdayShort)} ${match.day} ${escapeHtml(match.monthShort)}<span class="cat-lbl-full"> ${match.year}</span>
+          </span>
+          <span class="match-card__time">• ${escapeHtml(match.time)}</span>
+        </div>
+        ${renderFusedGaraControl(match, now, categoriesCfg)}
       </div>
 
       <div class="match-card__teams">
@@ -199,19 +228,6 @@ function renderMatchCard(match, now = new Date(), mobileExtra = false, categorie
         </div>
 
         <div class="match-card__actions">
-          ${
-            showLiveFipav
-              ? `<a
-                  href="${escapeHtml(liveFipavUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-card-action btn-card-action--live"
-                  aria-label="Segui il Live Score FIPAV di ${escapeHtml(match.categoryName)}"
-                >
-                  <span class="live-dot" aria-hidden="true"></span>Live FIPAV
-                </a>`
-              : ''
-          }
           <a
             href="${escapeHtml(match.mapsUrl)}"
             target="_blank"
@@ -328,9 +344,31 @@ function initHomePage(club, matchesData) {
       const locTag = nextMatch.isHome
         ? '<span class="loc-pill loc-pill--home">🏠 In Casa</span>'
         : '<span class="loc-pill loc-pill--away">🚌 Trasferta</span>';
+      const numSuffix = nextMatch.matchNumber ? ` #${escapeHtml(nextMatch.matchNumber)}` : '';
+      const spotFipavAction = showSpotLive
+        ? `<a
+            href="${escapeHtml(spotLiveUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--white"
+            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+          >
+            <span class="live-dot" aria-hidden="true"></span>Live FIPAV${numSuffix}
+          </a>`
+        : nextMatch.gironeUrl
+        ? `<a
+            href="${escapeHtml(nextMatch.gironeUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--outline-light"
+            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+          >
+            Gara${numSuffix} ↗
+          </a>`
+        : '';
 
       spotlightEl.innerHTML = `
-        <div style="flex:1;">
+        <div style="flex:1;min-width:0;">
           <div class="spotlight__top" style="margin-bottom:6px;">
             <div class="spotlight__badge-group">
               <span class="badge-live">${escapeHtml(badgeLabel)}</span>
@@ -341,7 +379,6 @@ function initHomePage(club, matchesData) {
               <span style="font-family:var(--font-display);font-weight:800;font-size:0.98rem;text-transform:uppercase;color:#38bdf8;">
                 ${escapeHtml(nextMatch.categoryName)}
               </span>
-              ${renderGaraBadge(nextMatch)}
             </div>
             ${
               countdown
@@ -361,7 +398,7 @@ function initHomePage(club, matchesData) {
                 📅 ${escapeHtml(nextMatch.weekday)} ${nextMatch.day} ${escapeHtml(nextMatch.monthShort)} ${nextMatch.year} • <strong>Ore ${escapeHtml(nextMatch.time)}</strong>
               </span>
               <span class="spotlight__meta-item">
-                📍 ${escapeHtml(nextMatch.venueName)} (${escapeHtml(nextMatch.venueAddress)})
+                📍 ${escapeHtml(nextMatch.venueFullName)} — ${escapeHtml(nextMatch.venueAddress)}
               </span>
             </div>
           </div>
@@ -381,19 +418,7 @@ function initHomePage(club, matchesData) {
                 </a>`
               : ''
           }
-          ${
-            showSpotLive
-              ? `<a
-                  href="${escapeHtml(spotLiveUrl)}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn--white"
-                  style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
-                >
-                  <span class="live-dot" aria-hidden="true"></span>Live FIPAV
-                </a>`
-              : ''
-          }
+          ${spotFipavAction}
           <a
             href="${escapeHtml(nextMatch.mapsUrl)}"
             target="_blank"
@@ -443,9 +468,15 @@ function initHomePage(club, matchesData) {
               const showYt = isMatchInLiveWindow(m, now);
               const showLv = isFipavMatchLiveNow(m, now);
               const lvUrl = showLv ? getFipavLiveUrl(m.categoryCode, categoriesCfg) : '';
+              const subNum = m.matchNumber ? ` #${escapeHtml(m.matchNumber)}` : '';
               const locBadge = m.isHome
                 ? '<span class="loc-pill loc-pill--home">🏠 Casa</span>'
                 : '<span class="loc-pill loc-pill--away">🚌 Trasferta</span>';
+              const subFipavBtn = showLv
+                ? `<a href="${escapeHtml(lvUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--white" style="min-height:32px;padding:4px 10px;font-size:0.8rem;"><span class="live-dot" aria-hidden="true"></span>Live${subNum}</a>`
+                : m.gironeUrl
+                ? `<a href="${escapeHtml(m.gironeUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">Gara${subNum} ↗</a>`
+                : '';
               return `
                 <div class="spotlight-subcard">
                   <div>
@@ -457,7 +488,6 @@ function initHomePage(club, matchesData) {
                         ${escapeHtml(m.categoryName)}
                       </strong>
                       ${locBadge}
-                      ${renderGaraBadge(m)}
                       <span style="margin-left:auto;font-family:var(--font-display);font-weight:800;color:#fde047;">
                         Ore ${escapeHtml(m.time)}
                       </span>
@@ -466,7 +496,7 @@ function initHomePage(club, matchesData) {
                       ${escapeHtml(m.homeTeam)} <span class="spotlight__vs">vs</span> ${escapeHtml(m.awayTeam)}
                     </div>
                     <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">
-                      📍 ${escapeHtml(m.venueName)} (${escapeHtml(m.venueAddress)})
+                      📍 ${escapeHtml(m.venueFullName)} — ${escapeHtml(m.venueAddress)}
                     </div>
                   </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -475,11 +505,7 @@ function initHomePage(club, matchesData) {
                         ? `<a href="${escapeHtml(youtubeStreamsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--red" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">▶ Diretta</a>`
                         : ''
                     }
-                    ${
-                      showLv
-                        ? `<a href="${escapeHtml(lvUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--white" style="min-height:32px;padding:4px 10px;font-size:0.8rem;"><span class="live-dot" aria-hidden="true"></span>Live FIPAV</a>`
-                        : ''
-                    }
+                    ${subFipavBtn}
                     <a href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">Mappa</a>
                     <button type="button" class="btn btn--outline-light js-ics-single" data-match-id="${escapeHtml(m.id)}" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">+ Cal.</button>
                   </div>

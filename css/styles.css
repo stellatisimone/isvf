@@ -616,6 +616,8 @@ button {
   padding: 16px;
   box-shadow: var(--shadow-lg);
   border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .mc-toolbar {
@@ -675,6 +677,7 @@ button {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--text-700);
   transition: all 0.18s ease;
 }
@@ -756,6 +759,13 @@ button {
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.circuit-block {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .circuit-block__header {
@@ -811,15 +821,19 @@ button {
   color: var(--text-500);
 }
 
-/* Griglia Match Cards Mobile-First */
+/* Griglia Match Cards Mobile-First (minmax(0,1fr) impedisce qualsiasi overflow orizzontale!) */
 .matches-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .match-card {
   position: relative;
+  min-width: 0;
+  max-width: 100%;
   background: var(--white);
   border: 1px solid var(--silver-200);
   border-left: 4px solid var(--azure-600);
@@ -827,7 +841,7 @@ button {
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
   box-shadow: var(--shadow-sm);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -852,15 +866,25 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .match-card__badges {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
+  min-width: 0;
+}
+
+.cat-lbl-short {
+  display: none;
+}
+
+.loc-lbl-short {
+  display: none;
 }
 
 .cat-badge {
@@ -900,24 +924,51 @@ button {
   border: 1px solid #fcd34d;
 }
 
-.gara-link {
+/* Tasto unificato Numero Gara FIPAV / Live Score FIPAV */
+.gara-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: 0.74rem;
-  font-weight: 700;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 800;
   color: var(--azure-600);
-  background: var(--azure-50);
+  background: var(--white);
   border: 1px solid #bae6fd;
-  padding: 1px 7px;
-  border-radius: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
-a.gara-link:hover {
+a.gara-btn:hover {
   background: var(--azure-600);
   color: var(--white);
   border-color: var(--azure-600);
+}
+
+.gara-btn--live {
+  background: var(--white);
+  color: var(--navy-900);
+  border: 1.5px solid var(--red-600);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+}
+
+a.gara-btn--live:hover {
+  background: var(--red-600);
+  color: var(--white);
+  border-color: var(--red-600);
+}
+
+a.gara-btn--live:hover .live-dot {
+  background: var(--white);
+}
+
+.gara-btn--static {
+  color: var(--text-500);
+  background: var(--surface-100);
+  border-color: var(--silver-200);
 }
 
 .loc-filter-group {
@@ -998,33 +1049,44 @@ a.gara-link:hover {
 
 .match-card__datetime {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
   background: var(--surface-50);
   padding: 6px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--silver-200);
+  min-width: 0;
+}
+
+.match-card__dt-left {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
 }
 
 .match-card__date {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--text-700);
+  white-space: nowrap;
 }
 
 .match-card__time {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--navy-900);
   letter-spacing: 0.02em;
-  margin-left: auto;
+  white-space: nowrap;
 }
 
 .match-card__teams {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .match-card__team-home {
@@ -1033,6 +1095,8 @@ a.gara-link:hover {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--azure-600);
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .match-card--aics .match-card__team-home {
@@ -1043,6 +1107,7 @@ a.gara-link:hover {
   display: flex;
   align-items: baseline;
   gap: 7px;
+  min-width: 0;
 }
 
 .match-card__vs {
@@ -1052,15 +1117,19 @@ a.gara-link:hover {
   font-style: italic;
   color: var(--text-500);
   text-transform: uppercase;
+  flex-shrink: 0;
 }
 
 .match-card__team-away {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.28rem;
   font-weight: 800;
   line-height: 1.1;
   color: var(--text-900);
   text-transform: uppercase;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .match-card__footer {
@@ -1071,16 +1140,19 @@ a.gara-link:hover {
   padding-top: 10px;
   border-top: 1px dashed var(--silver-200);
   margin-top: auto;
+  min-width: 0;
 }
 
 .match-card__venue {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 5px;
   font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-700);
+  flex: 1 1 0%;
   min-width: 0;
+  overflow: hidden;
 }
 
 .match-card__venue span {
@@ -2244,28 +2316,36 @@ a.gara-link:hover {
     border-radius: 10px;
   }
 
-  /* Nasconde il fascione grigio separato data/ora e lo porta sulla riga badge in alto */
+  /* Su smartphone la riga data/ora è compatta senza sfondo grigio e ospita a destra il tasto Gara/Live FIPAV! */
   .match-card__datetime {
-    display: none;
+    display: flex;
+    background: transparent;
+    border: none;
+    padding: 0;
+    gap: 6px;
   }
 
-  .match-card__inline-dt {
-    display: inline-block;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--navy-900);
-    white-space: nowrap;
+  .match-card__date {
+    font-size: 0.78rem;
   }
 
-  .match-card__inline-dt strong {
-    font-family: var(--font-display);
-    font-size: 0.98rem;
-    font-weight: 800;
+  .match-card__time {
+    font-size: 1rem;
     color: var(--red-600);
   }
 
+  .cat-lbl-full,
+  .loc-lbl-full {
+    display: none;
+  }
+
+  .cat-lbl-short,
+  .loc-lbl-short {
+    display: inline;
+  }
+
   .circuit-pill {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     padding: 1px 6px;
   }
 
@@ -2274,9 +2354,9 @@ a.gara-link:hover {
     padding: 1px 6px;
   }
 
-  .gara-link {
-    font-size: 0.68rem;
-    padding: 1px 5px;
+  .gara-btn {
+    font-size: 0.71rem;
+    padding: 2px 8px;
   }
 
   .loc-filter-group {
@@ -2325,24 +2405,51 @@ a.gara-link:hover {
   border: 1px solid #fcd34d;
 }
 
-.gara-link {
+/* Tasto unificato Numero Gara FIPAV / Live Score FIPAV */
+.gara-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: 0.74rem;
-  font-weight: 700;
+  justify-content: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 800;
   color: var(--azure-600);
-  background: var(--azure-50);
+  background: var(--white);
   border: 1px solid #bae6fd;
-  padding: 1px 7px;
-  border-radius: 5px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s ease;
 }
 
-a.gara-link:hover {
+a.gara-btn:hover {
   background: var(--azure-600);
   color: var(--white);
   border-color: var(--azure-600);
+}
+
+.gara-btn--live {
+  background: var(--white);
+  color: var(--navy-900);
+  border: 1.5px solid var(--red-600);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+}
+
+a.gara-btn--live:hover {
+  background: var(--red-600);
+  color: var(--white);
+  border-color: var(--red-600);
+}
+
+a.gara-btn--live:hover .live-dot {
+  background: var(--white);
+}
+
+.gara-btn--static {
+  color: var(--text-500);
+  background: var(--surface-100);
+  border-color: var(--silver-200);
 }
 
 .loc-filter-group {
@@ -2791,7 +2898,7 @@ a.gara-link:hover {
   }
 
   .matches-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
 
@@ -2802,7 +2909,7 @@ a.gara-link:hover {
   }
 
   .teams-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .ig-features {
@@ -2896,12 +3003,17 @@ a.gara-link:hover {
     padding: 24px;
   }
 
+  .cat-chips-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .matches-grid--3col {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .teams-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .club-story-grid {

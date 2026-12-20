@@ -449,7 +449,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-comunale-pino-smargiassi-via-rio-maggio",
       "venueId": "away-palestra-comunale-pino-smargiassi-via-rio-maggio",
-      "venueName": "Palestra Comunale Pino Sma… (Civita Castellana)",
+      "venueName": "Palestra Comunale Pino Sm… (Civita Castellana)",
       "venueFullName": "Palestra Comunale Pino Smargiassi",
       "venueAddress": "VIA RIO MAGGIORE, Civita Castellana",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+COMUNALE+PINO+SMARGIASSI+-+VIA+RIO+MAGGIORE+-+CIVITA+CASTELLANA"
@@ -617,7 +617,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
       "venueId": "away-palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
-      "venueName": "Palestra Iis Domizia Lucil… (Roma)",
+      "venueName": "Palestra Iis Domizia Luci… (Roma)",
       "venueFullName": "Palestra Iis Domizia Lucilla Ex Cartesio",
       "venueAddress": "via cesare lombroso 33, cancello rosso, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+DOMIZIA+LUCILLA+EX+CARTESIO+-+via+cesare+lombroso+33+-+cancello+rosso+-+ROMA"
@@ -673,7 +673,7 @@
       "isHome": false,
       "venueCode": "AWAY:i-c-via-dell-idroscalo-ex-amendola-via-dell-idro",
       "venueId": "away-i-c-via-dell-idroscalo-ex-amendola-via-dell-idro",
-      "venueName": "I.C. Via Dell Idroscalo Ex… (Roma)",
+      "venueName": "I.C. Via Dell Idroscalo E… (Roma)",
       "venueFullName": "I.C. Via Dell Idroscalo Ex Amendola",
       "venueAddress": "VIA DELL'IDROSCALO, 82, ostia, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.C.+VIA+DELL+IDROSCALO+EX+AMENDOLA+-+VIA+DELL%27IDROSCALO%2C+82+-+ostia+-+ROMA"
@@ -979,11 +979,11 @@
       "homeTeam": "NUMBER ONE KK VOLLEY ROMA",
       "awayTeam": "ISVF FIUMICINO",
       "isHome": false,
-      "venueCode": "AWAY:castel-di-leva-via-ardeatina-1265-7-geostruttura",
-      "venueId": "away-castel-di-leva-via-ardeatina-1265-7-geostruttura",
-      "venueName": "CASTEL DI LEVA… (Geostruttura A. Millevoi Campo Centrale)",
-      "venueFullName": "CASTEL DI LEVA",
-      "venueAddress": "VIA ARDEATINA 1265/7, Geostruttura A. Millevoi Campo Centrale",
+      "venueCode": "AWAY:geostruttura-a-millevoi-campo-centrale-via-ardea",
+      "venueId": "away-geostruttura-a-millevoi-campo-centrale-via-ardea",
+      "venueName": "Geostruttura A. Millevoi… (Castel Di Leva)",
+      "venueFullName": "Geostruttura A. Millevoi Campo Centrale",
+      "venueAddress": "VIA ARDEATINA 1265/7, Castel Di Leva",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=GEOSTRUTTURA+A.+MILLEVOI+CAMPO+CENTRALE+-+VIA+ARDEATINA+1265%2F7+-+CASTEL+DI+LEVA"
     },
     {
@@ -1035,11 +1035,11 @@
       "homeTeam": "A.S.D. APRILIAVOLLEY NUMBERONE",
       "awayTeam": "ISVF ISOLA SACRA VOLLEY",
       "isHome": false,
-      "venueCode": "AWAY:aprilia-via-carroceto-c-o-istituto-rosselli-apri",
-      "venueId": "away-aprilia-via-carroceto-c-o-istituto-rosselli-apri",
-      "venueName": "APRILIA (Aprilia Sporting Village)",
-      "venueFullName": "APRILIA",
-      "venueAddress": "via carroceto c/o istituto rosselli, Aprilia Sporting Village",
+      "venueCode": "AWAY:aprilia-sporting-village-via-carroceto-c-o-istit",
+      "venueId": "away-aprilia-sporting-village-via-carroceto-c-o-istit",
+      "venueName": "Aprilia Sporting Village (Aprilia)",
+      "venueFullName": "Aprilia Sporting Village",
+      "venueAddress": "via carroceto c/o istituto rosselli, Aprilia",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=APRILIA+SPORTING+VILLAGE+-+via+carroceto+c%2Fo+istituto+rosselli+-+APRILIA"
     },
     {
@@ -1091,11 +1091,11 @@
       "homeTeam": "MDL DA VINCI ASD VOLLEY LIFE",
       "awayTeam": "ISVF - ISOLA SACRA VOLLEY ASD",
       "isHome": false,
-      "venueCode": "AWAY:viterbo-via-biga-di-castro-s-barbara",
-      "venueId": "away-viterbo-via-biga-di-castro-s-barbara",
-      "venueName": "VITERBO (S. Barbara)",
-      "venueFullName": "VITERBO",
-      "venueAddress": "Via biga di castro, S. Barbara",
+      "venueCode": "AWAY:s-barbara-via-biga-di-castro-viterbo",
+      "venueId": "away-s-barbara-via-biga-di-castro-viterbo",
+      "venueName": "S. Barbara (Viterbo)",
+      "venueFullName": "S. Barbara",
+      "venueAddress": "Via biga di castro, Viterbo",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=S.+BARBARA+-+Via+biga+di+castro+-+VITERBO"
     },
     {
@@ -1147,11 +1147,11 @@
       "homeTeam": "BIZZAGLIA PALLAVOLO POMEZIA",
       "awayTeam": "ISVF FIUMICINO",
       "isHome": false,
-      "venueCode": "AWAY:pomezia-piazza-san-benedetto-snc-lato-anagrafe-i",
-      "venueId": "away-pomezia-piazza-san-benedetto-snc-lato-anagrafe-i",
-      "venueName": "POMEZIA (I.T.C. Monti)",
-      "venueFullName": "POMEZIA",
-      "venueAddress": "piaZZA SAN BENEDETTO, SNC LATO ANAGRAFE, I.T.C. Monti",
+      "venueCode": "AWAY:i-t-c-monti-piazza-san-benedetto-snc-lato-anagra",
+      "venueId": "away-i-t-c-monti-piazza-san-benedetto-snc-lato-anagra",
+      "venueName": "I.T.C. Monti (Pomezia)",
+      "venueFullName": "I.T.C. Monti",
+      "venueAddress": "piaZZA SAN BENEDETTO, SNC LATO ANAGRAFE, Pomezia",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.T.C.+MONTI+-+piaZZA+SAN+BENEDETTO%2C+SNC+LATO+ANAGRAFE+-+POMEZIA"
     },
     {
@@ -1709,7 +1709,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
       "venueId": "away-palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
-      "venueName": "Palestra Iis Domizia Lucil… (Roma)",
+      "venueName": "Palestra Iis Domizia Luci… (Roma)",
       "venueFullName": "Palestra Iis Domizia Lucilla Ex Cartesio",
       "venueAddress": "via cesare lombroso 33, cancello rosso, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+DOMIZIA+LUCILLA+EX+CARTESIO+-+via+cesare+lombroso+33+-+cancello+rosso+-+ROMA"
@@ -1765,7 +1765,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
       "venueId": "away-palestra-iis-domizia-lucilla-ex-cartesio-via-ces",
-      "venueName": "Palestra Iis Domizia Lucil… (Roma)",
+      "venueName": "Palestra Iis Domizia Luci… (Roma)",
       "venueFullName": "Palestra Iis Domizia Lucilla Ex Cartesio",
       "venueAddress": "via cesare lombroso 33, cancello rosso, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+DOMIZIA+LUCILLA+EX+CARTESIO+-+via+cesare+lombroso+33+-+cancello+rosso+-+ROMA"
@@ -1933,7 +1933,7 @@
       "isHome": false,
       "venueCode": "AWAY:vai-al-contenuto-green-sport-arena-trasversale-a",
       "venueId": "away-vai-al-contenuto-green-sport-arena-trasversale-a",
-      "venueName": "Vai Al Contenuto Green Spo… (Roma)",
+      "venueName": "Vai Al Contenuto Green Sp… (Roma)",
       "venueFullName": "Vai Al Contenuto Green Sport Arena",
       "venueAddress": "TRASVERSALE A, via giannantonio selva, 100, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Vai+al+contenuto+GREEN+SPORT+ARENA+-+TRASVERSALE+A+-+via+giannantonio+selva%2C+100+-+ROMA"
@@ -2127,12 +2127,12 @@
       "homeTeam": "AL PACHINO OSTIA V.C.",
       "awayTeam": "ISVF FIUMICINO",
       "isHome": false,
-      "venueCode": "AWAY:ostia-via-dell-idroscalo-88-i-s-i-s-urbani-ex-za",
-      "venueId": "away-ostia-via-dell-idroscalo-88-i-s-i-s-urbani-ex-za",
-      "venueName": "OSTIA (I.S.I.S. Urbani (Ex Zappa)",
-      "venueFullName": "OSTIA",
-      "venueAddress": "VIA DELL'IDROSCALO, 88, I.S.I.S. Urbani (Ex Zappa",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.S.I.S.+URBANI+%28EX+ZAPPA+-+VIA+DELL%27IDROSCALO%2C+88+-+OSTIA+-+ROMA"
+      "venueCode": "AWAY:i-s-i-s-urbani-ex-zappa-via-dell-idroscalo-88-os",
+      "venueId": "away-i-s-i-s-urbani-ex-zappa-via-dell-idroscalo-88-os",
+      "venueName": "I.S.I.S. Urbani (Ex Zappa (Roma))",
+      "venueFullName": "I.S.I.S. Urbani (Ex Zappa)",
+      "venueAddress": "VIA DELL'IDROSCALO, 88, OSTIA, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.S.I.S.+URBANI+%28EX+ZAPPA+-+VIA+DELL%27IDROSCALO%2C+88+-+OSTIA+-+ROMA%29"
     },
     {
       "id": "2027-01-04-1900-17ma-fipav-1666",
@@ -2185,10 +2185,10 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-giovanni-giorgi-viale-palmiro-togli",
       "venueId": "away-palestra-iis-giovanni-giorgi-viale-palmiro-togli",
-      "venueName": "Palestra Iis Giovanni Giorgi (Roma)",
+      "venueName": "Palestra Iis Giovanni Giorgi (Roma))",
       "venueFullName": "Palestra Iis Giovanni Giorgi",
-      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA"
+      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA%29"
     },
     {
       "id": "2027-01-09-1630-cm-fipav-257",
@@ -2603,12 +2603,12 @@
       "homeTeam": "ROSE VOLLEY",
       "awayTeam": "ISVF ISOLA SACRA VOLLEY ASD",
       "isHome": false,
-      "venueCode": "AWAY:roma-via-b-m-de-mattias-5-viale-metronio-15-i-p-",
-      "venueId": "away-roma-via-b-m-de-mattias-5-viale-metronio-15-i-p-",
-      "venueName": "ROMA (I.P.C. Teresa Confalonieri)",
-      "venueFullName": "ROMA",
-      "venueAddress": "via b. m. de mattias, 5 (viale metronio, 15, I.P.C. Teresa Confalonieri",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.P.C.+TERESA+CONFALONIERI+-+via+b.+m.+de+mattias%2C+5+%28viale+metronio%2C+15+-+ROMA"
+      "venueCode": "AWAY:i-p-c-teresa-confalonieri-via-b-m-de-mattias-5-v",
+      "venueId": "away-i-p-c-teresa-confalonieri-via-b-m-de-mattias-5-v",
+      "venueName": "I.P.C. Teresa Confalonieri (Roma))",
+      "venueFullName": "I.P.C. Teresa Confalonieri",
+      "venueAddress": "via b. m. de mattias, 5 (viale metronio, 15, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.P.C.+TERESA+CONFALONIERI+-+via+b.+m.+de+mattias%2C+5+%28viale+metronio%2C+15+-+ROMA%29"
     },
     {
       "id": "2027-01-17-1610-13m-fipav-6844",
@@ -2631,12 +2631,12 @@
       "homeTeam": "ROSE VOLLEY",
       "awayTeam": "ISVF ISOLA SACRA VOLLEY ASD",
       "isHome": false,
-      "venueCode": "AWAY:roma-via-b-m-de-mattias-5-viale-metronio-15-i-p-",
-      "venueId": "away-roma-via-b-m-de-mattias-5-viale-metronio-15-i-p-",
-      "venueName": "ROMA (I.P.C. Teresa Confalonieri)",
-      "venueFullName": "ROMA",
-      "venueAddress": "via b. m. de mattias, 5 (viale metronio, 15, I.P.C. Teresa Confalonieri",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.P.C.+TERESA+CONFALONIERI+-+via+b.+m.+de+mattias%2C+5+%28viale+metronio%2C+15+-+ROMA"
+      "venueCode": "AWAY:i-p-c-teresa-confalonieri-via-b-m-de-mattias-5-v",
+      "venueId": "away-i-p-c-teresa-confalonieri-via-b-m-de-mattias-5-v",
+      "venueName": "I.P.C. Teresa Confalonieri (Roma))",
+      "venueFullName": "I.P.C. Teresa Confalonieri",
+      "venueAddress": "via b. m. de mattias, 5 (viale metronio, 15, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.P.C.+TERESA+CONFALONIERI+-+via+b.+m.+de+mattias%2C+5+%28viale+metronio%2C+15+-+ROMA%29"
     },
     {
       "id": "2027-01-18-1615-15fa-aics-97",
@@ -2661,7 +2661,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-centro-sportivo-santa-maria-via-matteo-",
       "venueId": "away-palestra-centro-sportivo-santa-maria-via-matteo-",
-      "venueName": "Palestra Centro Sportivo S… (Roma)",
+      "venueName": "Palestra Centro Sportivo… (Roma)",
       "venueFullName": "Palestra Centro Sportivo Santa Maria",
       "venueAddress": "Via Matteo Boiardo, 28, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Roma+-+Via+Matteo+Boiardo%2C+28+-+Palestra+Centro+Sportivo+Santa+Maria"
@@ -3361,7 +3361,7 @@
       "isHome": false,
       "venueCode": "AWAY:palazzetto-de-angelis-campo-laterale-a-via-delle",
       "venueId": "away-palazzetto-de-angelis-campo-laterale-a-via-delle",
-      "venueName": "Palazzetto De Angelis Camp… (Santa Marinella)",
+      "venueName": "Palazzetto De Angelis Cam… (Santa Marinella)",
       "venueFullName": "Palazzetto De Angelis Campo Laterale A",
       "venueAddress": "via delle colonie 46, Santa Marinella",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALAZZETTO+DE+ANGELIS+CAMPO+LATERALE+A+-+via+delle+colonie+46+-+SANTA+MARINELLA"
@@ -4173,7 +4173,7 @@
       "isHome": false,
       "venueCode": "AWAY:centro-polisportivo-salvatore-delogu-via-don-mar",
       "venueId": "away-centro-polisportivo-salvatore-delogu-via-don-mar",
-      "venueName": "Centro Polisportivo Salvat… (Castelnuovo Di Porto)",
+      "venueName": "Centro Polisportivo Salva… (Castelnuovo Di Porto)",
       "venueFullName": "Centro Polisportivo Salvatore Delogu",
       "venueAddress": "VIA DON MARIO ZUCCANTE 1, Castelnuovo Di Porto",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CENTRO+POLISPORTIVO+SALVATORE+DELOGU+-+VIA+DON+MARIO+ZUCCANTE+1+-+CASTELNUOVO+DI+PORTO"
@@ -4509,7 +4509,7 @@
       "isHome": false,
       "venueCode": "AWAY:pal-s-m-s-gino-strada-ex-grazia-deledda-via-tomm",
       "venueId": "away-pal-s-m-s-gino-strada-ex-grazia-deledda-via-tomm",
-      "venueName": "Pal. S.M.S. Gino Strada ex… (Roma)",
+      "venueName": "Pal. S.M.S. Gino Strada e… (Roma)",
       "venueFullName": "Pal. S.M.S. Gino Strada ex Grazia Deledda",
       "venueAddress": "Via Tommaso Fortifiocca, 82, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Roma+-+Via+Tommaso+Fortifiocca%2C+82+-+Pal.+S.M.S.+Gino+Strada+ex+Grazia+Deledda"
@@ -4593,10 +4593,10 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-giovanni-giorgi-viale-palmiro-togli",
       "venueId": "away-palestra-iis-giovanni-giorgi-viale-palmiro-togli",
-      "venueName": "Palestra Iis Giovanni Giorgi (Roma)",
+      "venueName": "Palestra Iis Giovanni Giorgi (Roma))",
       "venueFullName": "Palestra Iis Giovanni Giorgi",
-      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA"
+      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA%29"
     },
     {
       "id": "2027-03-08-1800-15fa-aics-118",
@@ -4789,10 +4789,10 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-iis-giovanni-giorgi-viale-palmiro-togli",
       "venueId": "away-palestra-iis-giovanni-giorgi-viale-palmiro-togli",
-      "venueName": "Palestra Iis Giovanni Giorgi (Roma)",
+      "venueName": "Palestra Iis Giovanni Giorgi (Roma))",
       "venueFullName": "Palestra Iis Giovanni Giorgi",
-      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA"
+      "venueAddress": "VIALE PALMIRO TOGLIATTI 1161 (entrata via perlasca, Roma)",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+IIS+GIOVANNI+GIORGI+-+VIALE+PALMIRO+TOGLIATTI+1161+%28entrata+via+perlasca+-+ROMA%29"
     },
     {
       "id": "2027-03-14-1100-15m-fipav-6552",
@@ -4817,7 +4817,7 @@
       "isHome": false,
       "venueCode": "AWAY:i-i-s-federico-caffe-succursale-pal-inferiore-vi",
       "venueId": "away-i-i-s-federico-caffe-succursale-pal-inferiore-vi",
-      "venueName": "I.I.S. Federico Caffe Succ… (Roma)",
+      "venueName": "I.I.S. Federico Caffe Suc… (Roma)",
       "venueFullName": "I.I.S. Federico Caffe Succursale Pal. Inferiore",
       "venueAddress": "VIA FONTEIANA 107, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=I.I.S.+FEDERICO+CAFFE+SUCCURSALE+PAL.+INFERIORE+-+VIA+FONTEIANA+107+-+ROMA"
@@ -4955,11 +4955,11 @@
       "homeTeam": "MAXISPORT",
       "awayTeam": "ISVF ISOLA",
       "isHome": false,
-      "venueCode": "AWAY:scuola-carlo-urbani-via-ceneda-26-roma",
-      "venueId": "away-scuola-carlo-urbani-via-ceneda-26-roma",
-      "venueName": "Scuola Carlo Urbani (Roma)",
-      "venueFullName": "Scuola Carlo Urbani",
-      "venueAddress": "Via Ceneda, 26, Roma",
+      "venueCode": "AWAY:ex-mestica-via-ceneda-26-scuola-carlo-urbani-rom",
+      "venueId": "away-ex-mestica-via-ceneda-26-scuola-carlo-urbani-rom",
+      "venueName": "Ex Mestica (Roma)",
+      "venueFullName": "Ex Mestica",
+      "venueAddress": "Via Ceneda, 26, Scuola Carlo Urbani, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Roma+-+Via+Ceneda%2C+26+-+Scuola+Carlo+Urbani+-+Ex+Mestica"
     },
     {
@@ -5013,7 +5013,7 @@
       "isHome": false,
       "venueCode": "AWAY:oratorio-san-paolo-palestra-interna-viale-di-san",
       "venueId": "away-oratorio-san-paolo-palestra-interna-viale-di-san",
-      "venueName": "Oratorio San Paolo Palestr… (Roma)",
+      "venueName": "Oratorio San Paolo Palest… (Roma)",
       "venueFullName": "Oratorio San Paolo Palestra Interna",
       "venueAddress": "VIALE di San PAOLO 12, Roma",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=ORATORIO+SAN+PAOLO+PALESTRA+INTERNA+-+VIALE+di+San+PAOLO+12+-+ROMA"
@@ -5181,7 +5181,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-soggiorno-s-gaetano-via-giunone-lucina-",
       "venueId": "away-palestra-soggiorno-s-gaetano-via-giunone-lucina-",
-      "venueName": "Palestra Soggiorno S.Gaeta… (Santa Severa)",
+      "venueName": "Palestra Soggiorno S.Gaet… (Santa Severa)",
       "venueFullName": "Palestra Soggiorno S.Gaetano",
       "venueAddress": "via giunone lucina 50 fraz. Santa severa, Santa Severa",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+SOGGIORNO+S.GAETANO+-+via+giunone+lucina+50+fraz.+Santa+severa+-+SANTA+SEVERA"
@@ -5517,7 +5517,7 @@
       "isHome": false,
       "venueCode": "AWAY:centro-sportivo-andrea-mascarucci-via-aldo-moro-",
       "venueId": "away-centro-sportivo-andrea-mascarucci-via-aldo-moro-",
-      "venueName": "Centro Sportivo Andrea Mas… (Ronciglione)",
+      "venueName": "Centro Sportivo Andrea Ma… (Ronciglione)",
       "venueFullName": "Centro Sportivo Andrea Mascarucci",
       "venueAddress": "Via Aldo Moro 13, Ronciglione",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=CENTRO+SPORTIVO+ANDREA+MASCARUCCI+-+Via+Aldo+Moro+13+-+RONCIGLIONE"
@@ -5627,11 +5627,11 @@
       "homeTeam": "DUEMILA 12",
       "awayTeam": "ISVF FIUMICINO",
       "isHome": false,
-      "venueCode": "AWAY:liceo-ettore-majorana-via-salvatore-lorizzo-74-s",
-      "venueId": "away-liceo-ettore-majorana-via-salvatore-lorizzo-74-s",
-      "venueName": "Liceo Ettore Majorana (Spinaceto)",
-      "venueFullName": "Liceo Ettore Majorana",
-      "venueAddress": "Via Salvatore Lorizzo, 74, Spinaceto",
+      "venueCode": "AWAY:succ-via-salvatore-lorizzo-74-liceo-ettore-major",
+      "venueId": "away-succ-via-salvatore-lorizzo-74-liceo-ettore-major",
+      "venueName": "Succ (Spinaceto)",
+      "venueFullName": "Succ",
+      "venueAddress": "Via Salvatore Lorizzo, 74, Liceo Ettore Majorana, Spinaceto",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Spinaceto+-+Via+Salvatore+Lorizzo%2C+74+-+Liceo+Ettore+Majorana+-+Succ"
     },
     {
@@ -5685,7 +5685,7 @@
       "isHome": false,
       "venueCode": "AWAY:palestra-comunale-allumiere-via-mario-fontana-sn",
       "venueId": "away-palestra-comunale-allumiere-via-mario-fontana-sn",
-      "venueName": "Palestra Comunale Allumier… (Allumiere)",
+      "venueName": "Palestra Comunale Allumie… (Allumiere)",
       "venueFullName": "Palestra Comunale Allumiere",
       "venueAddress": "via mario fontana, snc, Allumiere",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=PALESTRA+COMUNALE+ALLUMIERE+-+via+mario+fontana%2C+snc+-+allumiere"
