@@ -1,0 +1,14 @@
+{
+  "overrides": [
+    {
+      "federation": "FIPAV",
+      "categoryCode": "1DM",
+      "matchNumber": "356",
+      "date": "2027-01-25",
+      "time": "19:00",
+      "venue": "ITC PAOLO BAFFI",
+      "note": "Ripetizione gara del 20/12/2026"
+    }
+  ],
+  "additions": []
+}

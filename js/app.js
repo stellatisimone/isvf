@@ -160,37 +160,40 @@ function renderFusedGaraControl(match, now = new Date(), categoriesCfg = {}) {
   return `<span class="gara-btn gara-btn--static">${label}</span>`;
 }
 
-function renderMatchCard(match, now = new Date(), mobileExtra = false, categoriesCfg = {}) {
+function formatShortCat(match) {
+  const base = match.categoryShort || match.categoryName || match.categoryCode || '';
+  return base
+    .replace(/\bMaschile\b/gi, 'M')
+    .replace(/\bFemminile\b/gi, 'F');
+}
+
+function renderMatchCard(match, now = new Date(), _mobileExtra = false, categoriesCfg = {}) {
   const isAics = match.federation === 'AICS';
   const relBadge = getRelativeDayBadge(match, now);
   const myTeam = match.isHome ? match.homeTeam : match.awayTeam;
   const opponentTeam = match.isHome ? match.awayTeam : match.homeTeam;
   const locBadge = match.isHome
-    ? `<span class="loc-pill loc-pill--home"><span class="loc-lbl-full">🏠 Casa</span><span class="loc-lbl-short">🏠 Casa</span></span>`
-    : `<span class="loc-pill loc-pill--away"><span class="loc-lbl-full">🚌 Trasferta</span><span class="loc-lbl-short">🚌 Trasf.</span></span>`;
+    ? `<span class="loc-pill" title="Partita in Casa" aria-label="Partita in Casa">🏠</span>`
+    : `<span class="loc-pill" title="Partita in Trasferta" aria-label="Partita in Trasferta">🚌</span>`;
 
   const cardClasses = [
     'match-card',
     isAics ? 'match-card--aics' : '',
     relBadge && relBadge.isToday ? 'match-card--today' : '',
-    mobileExtra ? 'match-card--mobile-extra' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   const pillClass = isAics ? 'circuit-pill--aics' : 'circuit-pill--fipav';
   const weekdayShort = match.weekday.slice(0, 3);
-  const shortCat = match.categoryShort || match.categoryName;
+  const shortCat = formatShortCat(match);
 
   return `
     <article class="${cardClasses}">
       <div class="match-card__top">
         <div class="match-card__badges">
           <span class="circuit-pill ${pillClass}">${escapeHtml(match.federation)}</span>
-          <span class="cat-badge" title="${escapeHtml(match.categoryName)}">
-            <span class="cat-lbl-full">${escapeHtml(match.categoryName)}</span>
-            <span class="cat-lbl-short">${escapeHtml(shortCat)}</span>
-          </span>
+          <span class="cat-badge" title="${escapeHtml(match.categoryName)}">${escapeHtml(shortCat)}</span>
           ${locBadge}
         </div>
         ${
@@ -220,10 +223,6 @@ function renderMatchCard(match, now = new Date(), mobileExtra = false, categorie
 
       <div class="match-card__footer">
         <div class="match-card__venue" title="${escapeHtml(match.venueFullName)} — ${escapeHtml(match.venueAddress)}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true" style="flex-shrink:0;color:#0e76c7;">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
           <span>${escapeHtml(match.venueName)}</span>
         </div>
 
@@ -233,19 +232,16 @@ function renderMatchCard(match, now = new Date(), mobileExtra = false, categorie
             target="_blank"
             rel="noopener noreferrer"
             class="btn-card-action btn-card-action--map"
+            title="Apri in Google Maps"
             aria-label="Apri mappa per ${escapeHtml(match.venueName)}"
-          >
-            Mappa
-          </a>
+          >📍</a>
           <button
             type="button"
             class="btn-card-action js-ics-single"
             data-match-id="${escapeHtml(match.id)}"
+            title="Aggiungi al Calendario"
             aria-label="Salva gara nel calendario"
-          >
-            <span class="lbl-cal-full">+ Calendario</span>
-            <span class="lbl-cal-short">+ Cal.</span>
-          </button>
+          >📅</button>
         </div>
       </div>
     </article>
@@ -342,8 +338,8 @@ function initHomePage(club, matchesData) {
         : 'Prossimo Appuntamento';
       const countdown = seasonFinished ? '' : formatCountdownText(nextMatch, now);
       const locTag = nextMatch.isHome
-        ? '<span class="loc-pill loc-pill--home">🏠 In Casa</span>'
-        : '<span class="loc-pill loc-pill--away">🚌 Trasferta</span>';
+        ? '<span class="loc-pill" title="Partita in Casa" aria-label="Partita in Casa">🏠</span>'
+        : '<span class="loc-pill" title="Partita in Trasferta" aria-label="Partita in Trasferta">🚌</span>';
       const numSuffix = nextMatch.matchNumber ? ` #${escapeHtml(nextMatch.matchNumber)}` : '';
       const spotFipavAction = showSpotLive
         ? `<a
@@ -351,7 +347,7 @@ function initHomePage(club, matchesData) {
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--white"
-            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+            style="min-height:40px;padding:7px 14px;font-size:0.95rem;"
           >
             <span class="live-dot" aria-hidden="true"></span>Live FIPAV${numSuffix}
           </a>`
@@ -361,7 +357,7 @@ function initHomePage(club, matchesData) {
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--outline-light"
-            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+            style="min-height:40px;padding:7px 14px;font-size:0.95rem;"
           >
             Gara${numSuffix} ↗
           </a>`
@@ -377,7 +373,7 @@ function initHomePage(club, matchesData) {
               }">${escapeHtml(nextMatch.federation)}</span>
               ${locTag}
               <span style="font-family:var(--font-display);font-weight:800;font-size:0.98rem;text-transform:uppercase;color:#38bdf8;">
-                ${escapeHtml(nextMatch.categoryName)}
+                ${escapeHtml(formatShortCat(nextMatch))}
               </span>
             </div>
             ${
@@ -395,10 +391,10 @@ function initHomePage(club, matchesData) {
             </div>
             <div class="spotlight__meta">
               <span class="spotlight__meta-item">
-                📅 ${escapeHtml(nextMatch.weekday)} ${nextMatch.day} ${escapeHtml(nextMatch.monthShort)} ${nextMatch.year} • <strong>Ore ${escapeHtml(nextMatch.time)}</strong>
+                ${escapeHtml(nextMatch.weekday)} ${nextMatch.day} ${escapeHtml(nextMatch.monthShort)} ${nextMatch.year} • <strong>Ore ${escapeHtml(nextMatch.time)}</strong>
               </span>
               <span class="spotlight__meta-item">
-                📍 ${escapeHtml(nextMatch.venueFullName)} — ${escapeHtml(nextMatch.venueAddress)}
+                ${escapeHtml(nextMatch.venueFullName)} — ${escapeHtml(nextMatch.venueAddress)}
               </span>
             </div>
           </div>
@@ -412,7 +408,7 @@ function initHomePage(club, matchesData) {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn btn--red"
-                  style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
+                  style="min-height:40px;padding:7px 14px;font-size:0.95rem;"
                 >
                   ▶ Diretta YouTube
                 </a>`
@@ -423,19 +419,19 @@ function initHomePage(club, matchesData) {
             href="${escapeHtml(nextMatch.mapsUrl)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn ${showSpotYoutube || showSpotLive ? 'btn--outline-light' : 'btn--red'}"
-            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
-          >
-            Indicazioni Palestra
-          </a>
+            class="btn btn--outline-light"
+            style="min-height:40px;min-width:44px;padding:7px 12px;font-size:1.05rem;"
+            title="Apri in Google Maps"
+            aria-label="Apri mappa palestra in Google Maps"
+          >📍</a>
           <button
             type="button"
             class="btn btn--outline-light js-ics-single"
             data-match-id="${escapeHtml(nextMatch.id)}"
-            style="min-height:42px;padding:8px 14px;font-size:0.95rem;"
-          >
-            + Salva in Calendario
-          </button>
+            style="min-height:40px;min-width:44px;padding:7px 12px;font-size:1.05rem;"
+            title="Aggiungi al Calendario"
+            aria-label="Salva gara nel calendario"
+          >📅</button>
         </div>
       `;
     } else {
@@ -470,8 +466,8 @@ function initHomePage(club, matchesData) {
               const lvUrl = showLv ? getFipavLiveUrl(m.categoryCode, categoriesCfg) : '';
               const subNum = m.matchNumber ? ` #${escapeHtml(m.matchNumber)}` : '';
               const locBadge = m.isHome
-                ? '<span class="loc-pill loc-pill--home">🏠 Casa</span>'
-                : '<span class="loc-pill loc-pill--away">🚌 Trasferta</span>';
+                ? '<span class="loc-pill" title="Partita in Casa" aria-label="Partita in Casa">🏠</span>'
+                : '<span class="loc-pill" title="Partita in Trasferta" aria-label="Partita in Trasferta">🚌</span>';
               const subFipavBtn = showLv
                 ? `<a href="${escapeHtml(lvUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--white" style="min-height:32px;padding:4px 10px;font-size:0.8rem;"><span class="live-dot" aria-hidden="true"></span>Live${subNum}</a>`
                 : m.gironeUrl
@@ -485,7 +481,7 @@ function initHomePage(club, matchesData) {
                         m.federation === 'AICS' ? 'circuit-pill--aics' : 'circuit-pill--fipav'
                       }">${escapeHtml(m.federation)}</span>
                       <strong style="font-family:var(--font-display);font-size:0.98rem;text-transform:uppercase;color:#38bdf8;">
-                        ${escapeHtml(m.categoryName)}
+                        ${escapeHtml(formatShortCat(m))}
                       </strong>
                       ${locBadge}
                       <span style="margin-left:auto;font-family:var(--font-display);font-weight:800;color:#fde047;">
@@ -496,7 +492,7 @@ function initHomePage(club, matchesData) {
                       ${escapeHtml(m.homeTeam)} <span class="spotlight__vs">vs</span> ${escapeHtml(m.awayTeam)}
                     </div>
                     <div style="font-size:0.78rem;color:#cbd5e1;margin-top:3px;">
-                      📍 ${escapeHtml(m.venueFullName)} — ${escapeHtml(m.venueAddress)}
+                      ${escapeHtml(m.venueFullName)} — ${escapeHtml(m.venueAddress)}
                     </div>
                   </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -506,8 +502,8 @@ function initHomePage(club, matchesData) {
                         : ''
                     }
                     ${subFipavBtn}
-                    <a href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">Mappa</a>
-                    <button type="button" class="btn btn--outline-light js-ics-single" data-match-id="${escapeHtml(m.id)}" style="min-height:32px;padding:4px 10px;font-size:0.8rem;">+ Cal.</button>
+                    <a href="${escapeHtml(m.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light" style="min-height:32px;min-width:36px;padding:4px 8px;font-size:0.9rem;" title="Apri in Google Maps" aria-label="Apri mappa">📍</a>
+                    <button type="button" class="btn btn--outline-light js-ics-single" data-match-id="${escapeHtml(m.id)}" style="min-height:32px;min-width:36px;padding:4px 8px;font-size:0.9rem;" title="Aggiungi al Calendario" aria-label="Salva gara nel calendario">📅</button>
                   </div>
                 </div>
               `;
@@ -565,11 +561,10 @@ function initHomePage(club, matchesData) {
   }
 
   const containerEl = document.getElementById('home-matches-container');
-  const summaryEl = document.getElementById('mc-summary-text');
 
   function renderHomeMatches() {
     if (!containerEl) return;
-    const { total: locTotal, fCount: locFipavCount, aCount: locAicsCount } = updateFedTabCounts();
+    const { fCount: locFipavCount, aCount: locAicsCount } = updateFedTabCounts();
     const filtered = upcoming.filter((m) => {
       if (!matchPassesLoc(m)) return false;
       if (state.fed !== 'ALL' && m.federation !== state.fed) return false;
@@ -579,10 +574,10 @@ function initHomePage(club, matchesData) {
 
     const locQuery = state.loc !== 'ALL' ? `&loc=${encodeURIComponent(state.loc)}` : '';
 
-    // Vista Predefinita "FIPAV + AICS": mette ENTRAMBI i circuiti in primo piano!
+    // Vista Predefinita "FIPAV + AICS": mette ENTRAMBI i circuiti in primo piano con scorrimento orizzontale!
     if (state.fed === 'ALL' && state.cat === 'ALL') {
-      const fipavNext = filtered.filter((m) => m.federation === 'FIPAV').slice(0, 6);
-      const aicsNext = filtered.filter((m) => m.federation === 'AICS').slice(0, 3);
+      const fipavNext = filtered.filter((m) => m.federation === 'FIPAV').slice(0, 10);
+      const aicsNext = filtered.filter((m) => m.federation === 'AICS').slice(0, 8);
 
       let html = '';
 
@@ -592,22 +587,21 @@ function initHomePage(club, matchesData) {
             <div class="circuit-block__header">
               <div class="circuit-block__title-wrap">
                 <span class="circuit-pill circuit-pill--fipav">FIPAV</span>
-                <h3 class="circuit-block__title">Prossime Gare Campionati FIPAV</h3>
+                <h3 class="circuit-block__title">Prossime Gare FIPAV</h3>
               </div>
-              <a href="calendario.html?fed=FIPAV${locQuery}" class="circuit-block__sub" style="color:#0e76c7;font-weight:800;">
-                Tutte (${locFipavCount}) →
-              </a>
+              <div class="rail-header-actions">
+                <div class="rail-arrows">
+                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-fipav" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
+                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-fipav" data-dir="1" aria-label="Scorri a destra">›</button>
+                </div>
+                <a href="calendario.html?fed=FIPAV${locQuery}" class="circuit-block__sub" style="color:var(--link-brand);font-weight:800;">
+                  Tutte (${locFipavCount}) →
+                </a>
+              </div>
             </div>
-            <div class="matches-grid matches-grid--3col matches-grid--collapsible" id="fipav-home-grid">
-              ${fipavNext.map((m, idx) => renderMatchCard(m, now, idx >= 3, categoriesCfg)).join('')}
+            <div class="horizontal-rail matches-rail" id="rail-fipav">
+              ${fipavNext.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
             </div>
-            ${
-              fipavNext.length > 3
-                ? `<button type="button" class="btn-mobile-more" id="btn-expand-fipav" data-closed-label="Mostra altre ${fipavNext.length - 3} gare FIPAV ▾">
-                     Mostra altre ${fipavNext.length - 3} gare FIPAV ▾
-                   </button>`
-                : ''
-            }
           </div>
         `;
       }
@@ -618,13 +612,19 @@ function initHomePage(club, matchesData) {
             <div class="circuit-block__header">
               <div class="circuit-block__title-wrap">
                 <span class="circuit-pill circuit-pill--aics">AICS</span>
-                <h3 class="circuit-block__title">Prossime Gare Campionati AICS</h3>
+                <h3 class="circuit-block__title">Prossime Gare AICS</h3>
               </div>
-              <a href="calendario.html?fed=AICS${locQuery}" class="circuit-block__sub" style="color:#dc2626;font-weight:800;">
-                Tutte (${locAicsCount}) →
-              </a>
+              <div class="rail-header-actions">
+                <div class="rail-arrows">
+                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-aics" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
+                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-aics" data-dir="1" aria-label="Scorri a destra">›</button>
+                </div>
+                <a href="calendario.html?fed=AICS${locQuery}" class="circuit-block__sub" style="color:var(--red-500);font-weight:800;">
+                  Tutte (${locAicsCount}) →
+                </a>
+              </div>
             </div>
-            <div class="matches-grid matches-grid--3col">
+            <div class="horizontal-rail matches-rail" id="rail-aics">
               ${aicsNext.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
             </div>
           </div>
@@ -633,24 +633,14 @@ function initHomePage(club, matchesData) {
 
       containerEl.innerHTML =
         html || `<div class="empty-state">Nessuna partita in programma al momento.</div>`;
-
-      if (summaryEl) {
-        const locDesc =
-          state.loc === 'HOME'
-            ? 'in casa'
-            : state.loc === 'AWAY'
-            ? 'in trasferta'
-            : 'in casa e in trasferta';
-        summaryEl.textContent = `In evidenza le prossime gare su ${locTotal} partite ${locDesc} ancora in calendario (${locFipavCount} FIPAV e ${locAicsCount} AICS).`;
-      }
       return;
     }
 
-    // Vista Filtrata per Circuito o Categoria specifica
+    // Vista Filtrata per Circuito o Categoria specifica (anch'essa a scorrimento orizzontale fluido)
     if (filtered.length === 0) {
       containerEl.innerHTML = `
         <div class="empty-state">
-          <p style="font-weight:700;color:#0f172a;margin-bottom:6px;">
+          <p style="font-weight:700;color:var(--text-heading);margin-bottom:6px;">
             Nessuna prossima gara trovata con questi filtri.
           </p>
           <p style="font-size:0.88rem;">
@@ -658,19 +648,24 @@ function initHomePage(club, matchesData) {
           </p>
         </div>
       `;
-      if (summaryEl) summaryEl.textContent = '0 partite trovate con il filtro corrente.';
       return;
     }
 
-    const shown = filtered.slice(0, 9);
+    const shown = filtered.slice(0, 14);
     containerEl.innerHTML = `
-      <div class="matches-grid matches-grid--3col">
-        ${shown.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
+      <div class="circuit-block">
+        <div class="circuit-block__header">
+          <span class="circuit-block__sub">${shown.length} di ${filtered.length} prossime gare</span>
+          <div class="rail-arrows">
+            <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-filtered" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
+            <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-filtered" data-dir="1" aria-label="Scorri a destra">›</button>
+          </div>
+        </div>
+        <div class="horizontal-rail matches-rail" id="rail-filtered">
+          ${shown.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
+        </div>
       </div>
     `;
-    if (summaryEl) {
-      summaryEl.textContent = `Mostrate ${shown.length} di ${filtered.length} prossime partite per la selezione attiva.`;
-    }
   }
 
   // Eventi Tab Circuito
@@ -738,11 +733,19 @@ function initHomePage(club, matchesData) {
       });
 
     let groupsHtml = '';
+    let groupIdx = 0;
     for (const [groupTitle, items] of groupsMap.entries()) {
+      const railId = `rail-teams-${groupIdx++}`;
       groupsHtml += `
         <div>
-          <h3 class="team-group__title">${escapeHtml(groupTitle)}</h3>
-          <div class="teams-grid">
+          <div class="team-group__header">
+            <h3 class="team-group__title">${escapeHtml(groupTitle)}</h3>
+            <div class="rail-arrows">
+              <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="${railId}" data-dir="-1" aria-label="Scorri squadre a sinistra">‹</button>
+              <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="${railId}" data-dir="1" aria-label="Scorri squadre a destra">›</button>
+            </div>
+          </div>
+          <div class="horizontal-rail teams-rail" id="${railId}">
             ${items
               .map((item) => {
                 const onlyAics = item.feds.length === 1 && item.feds[0] === 'AICS';
@@ -759,12 +762,14 @@ function initHomePage(club, matchesData) {
                     ? item.nextMatch.awayTeam
                     : item.nextMatch.homeTeam
                   : '';
-                const nextLoc = item.nextMatch ? (item.nextMatch.isHome ? 'Casa' : 'Trasf.') : '';
+                const nextLocIcon = item.nextMatch ? (item.nextMatch.isHome ? '🏠' : '🚌') : '';
                 const nextText = item.nextMatch
-                  ? `Prossima (${nextLoc}): <strong>${item.nextMatch.day} ${escapeHtml(
+                  ? `<strong>${item.nextMatch.day} ${escapeHtml(
                       item.nextMatch.monthShort
-                    )} ${escapeHtml(item.nextMatch.time)}</strong> vs ${escapeHtml(nextOpponent)}`
-                  : `Gare stagionali: ${item.totalMatches}`;
+                    )} • ${escapeHtml(item.nextMatch.time)}</strong> ${nextLocIcon} vs ${escapeHtml(
+                      nextOpponent
+                    )}`
+                  : `${item.totalMatches} gare stagionali`;
 
                 return `
                   <article class="team-card ${onlyAics ? 'team-card--aics' : ''}">
@@ -775,14 +780,13 @@ function initHomePage(club, matchesData) {
                       </div>
                       <h4 class="team-card__name">${escapeHtml(item.name)}</h4>
                       <div class="team-card__meta" style="margin-top:8px;">
-                        <span>🏠 Casa: ${escapeHtml(item.venues.join(' / '))}</span>
-                        <span>🏐 ${nextText}</span>
+                        <span>${nextText}</span>
                       </div>
                     </div>
 
                     <div class="team-card__actions">
                       <a href="calendario.html?cat=${encodeURIComponent(item.code)}" class="team-card__link">
-                        <span>Calendario squadra (${item.totalMatches})</span>
+                        <span>Calendario</span>
                         <span>→</span>
                       </a>
                     </div>
@@ -814,13 +818,8 @@ function initHomePage(club, matchesData) {
               <span class="venue-card__area">${escapeHtml(v.area)}</span>
               <h3 class="venue-card__title">${escapeHtml(v.fullName)}</h3>
               <div class="venue-card__address">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;color:#dc2626;margin-top:2px;">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
                 <span>${escapeHtml(v.address)}</span>
               </div>
-              <p class="venue-card__desc">${escapeHtml(v.description)}</p>
             </div>
 
             <div class="venue-card__footer">
@@ -832,10 +831,10 @@ function initHomePage(club, matchesData) {
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn--primary"
-                style="min-height:40px;padding:8px 14px;font-size:0.92rem;"
-              >
-                Apri Google Maps
-              </a>
+                style="min-height:38px;min-width:44px;padding:6px 12px;font-size:1.05rem;"
+                title="Apri in Google Maps"
+                aria-label="Apri ${escapeHtml(v.fullName)} in Google Maps"
+              >📍</a>
             </div>
           </article>
         `;
@@ -843,16 +842,14 @@ function initHomePage(club, matchesData) {
       .join('');
   }
 
-  // Click delegato per download singolo .ics ed espansione lista mobile FIPAV
+  // Click delegato per download singolo .ics e frecce scorrimento orizzontale
   document.addEventListener('click', (e) => {
-    const expandBtn = e.target.closest('#btn-expand-fipav');
-    if (expandBtn) {
-      const grid = document.getElementById('fipav-home-grid');
-      if (grid) {
-        const expanded = grid.classList.toggle('is-expanded');
-        expandBtn.textContent = expanded
-          ? 'Mostra meno gare FIPAV ▴'
-          : expandBtn.dataset.closedLabel || 'Mostra altre gare FIPAV ▾';
+    const arrowBtn = e.target.closest('.js-rail-arrow');
+    if (arrowBtn) {
+      const rail = document.getElementById(arrowBtn.dataset.rail);
+      const dir = Number(arrowBtn.dataset.dir) || 1;
+      if (rail) {
+        rail.scrollBy({ left: dir * 340, behavior: 'smooth' });
       }
       return;
     }
@@ -980,7 +977,7 @@ function initCalendarPage(club, matchesData) {
     if (currentFiltered.length === 0) {
       containerEl.innerHTML = `
         <div class="empty-state">
-          <p style="font-weight:800;color:#0f172a;font-size:1.05rem;margin-bottom:6px;">
+          <p style="font-weight:800;color:var(--text-heading);font-size:1.05rem;margin-bottom:6px;">
             Nessuna partita corrisponde ai filtri selezionati.
           </p>
           <p style="font-size:0.9rem;">
@@ -1167,9 +1164,46 @@ function initPwaInstallPrompt() {
 }
 
 /* ==========================================================================
+   Gestione Tema Chiaro / Scuro (Automatico + Scelta Manuale)
+   ========================================================================== */
+function initThemeToggle() {
+  const applyTheme = (theme) => {
+    document.documentElement.setAttribute('data-theme', theme);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'dark' ? '#041029' : '#071e46');
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.js-theme-toggle');
+    if (!btn) return;
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    try {
+      localStorage.setItem('isvf-theme', next);
+    } catch (_) {}
+    applyTheme(next);
+  });
+
+  // Se l'utente non ha ancora fissato una preferenza manuale, segue in tempo reale il cambio tema del telefono/OS
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener?.('change', (ev) => {
+      try {
+        if (!localStorage.getItem('isvf-theme')) {
+          applyTheme(ev.matches ? 'dark' : 'light');
+        }
+      } catch (_) {}
+    });
+  }
+}
+
+/* ==========================================================================
    Bootstrap Applicazione
    ========================================================================== */
 async function bootstrap() {
+  initThemeToggle();
   initMobileDrawer();
   initPwaInstallPrompt();
   const page = document.body.dataset.page || 'home';

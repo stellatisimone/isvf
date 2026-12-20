@@ -41,12 +41,13 @@ Requisiti sul nuovo computer: **Git**, **Python 3**, `pdftotext` (*poppler-utils
 
 ---
 
-## Caso C — Modificare indirizzi palestre casalinghe, email o link social
+## Caso C — Spostamenti / Ripetizioni Gara o Modifiche Dati Club
 
-Tutti i dati generali della società si trovano in `data/club.json`. Dopo averlo modificato:
+- **Spostamenti o ripetizioni gara non ancora presenti nei PDF FIPAV**: modifica `data/variazioni.json` indicando `federation`, `categoryCode`, `matchNumber`, nuova `date` (`YYYY-MM-DD`), `time` e `venue`, poi esegui `./aggiorna.sh --pubblica`.
+- **Indirizzi palestre casalinghe, email o link social**: si trovano in `data/club.json`. Dopo averlo modificato:
 ```bash
 ./aggiorna.sh
-git add data/club.json data/matches.json
+git add data/club.json data/variazioni.json data/matches.json
 git commit -m "Aggiornamento informazioni club"
 git push
 ```

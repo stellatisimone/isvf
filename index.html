@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ISVF — Isola Sacra Volley Fiumicino | Prossime Partite FIPAV &amp; AICS</title>
+  <title>ISVF — Isola Sacra Volley Fiumicino | Prossime Partite</title>
   <meta
     name="description"
     content="Sito ufficiale ISVF - Isola Sacra Volley Fiumicino. Scopri tutte le prossime partite in casa e in trasferta FIPAV e AICS, le squadre, le palestre e i contatti della società."
@@ -33,7 +33,17 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/styles.css?v=10" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('isvf-theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body data-page="home">
   <!-- Barra Superiore -->
@@ -98,6 +108,21 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="theme-toggle js-theme-toggle"
+          aria-label="Cambia tema chiaro o scuro"
+          title="Cambia tema chiaro / scuro"
+        >
+          <svg class="theme-toggle__moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="theme-toggle__sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
         <a
           href="https://www.youtube.com/@isvf6364/streams"
           target="_blank"
@@ -170,6 +195,9 @@
       </div>
 
       <div class="mobile-drawer__footer">
+        <button type="button" class="btn btn--outline-light js-theme-toggle">
+          🌓 Cambia Tema Chiaro / Scuro
+        </button>
         <a
           href="https://www.youtube.com/@isvf6364/streams"
           target="_blank"
@@ -200,12 +228,12 @@
         <div class="hero__intro">
           <div class="hero__eyebrow">
             <span class="hero__eyebrow-dot"></span>
-            <span>Stagione <span class="js-season-label">2026/2027</span> • Calendario Gare Casa &amp; Trasferta</span>
+            <span>Stagione <span class="js-season-label">2026/2027</span></span>
           </div>
           <div class="hero__title-row">
             <div>
               <h1 class="hero__title">
-                Prossime Partite <span class="hero__title-accent">FIPAV &amp; AICS</span>
+                Prossime <span class="hero__title-accent">Partite</span>
               </h1>
               <p class="hero__subtitle">
                 Tutti gli appuntamenti in casa e in trasferta delle formazioni <strong>ISVF</strong> nei campionati FIPAV e AICS: segui e sostieni le nostre squadre!
@@ -283,15 +311,12 @@
           </div>
 
           <div class="mc-bottom-bar">
-            <span class="circuit-block__sub" id="mc-summary-text">
-              Orari e impianti ufficiali delle gare ISVF in casa e in trasferta.
-            </span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;width:100%;justify-content:flex-end;">
               <button type="button" class="btn btn--outline-navy js-install-webapp" style="min-height:44px;padding:8px 14px;font-size:0.95rem;">
                 📲 Installa Web App ISVF
               </button>
               <a href="calendario.html" class="btn btn--primary" style="min-height:44px;">
-                Vedi Tutte le Partite &amp; Scarica Calendario
+                Vedi Tutte le Partite
               </a>
             </div>
           </div>
@@ -322,7 +347,7 @@
         <div class="club-story-grid">
           <div class="club-logo-showcase">
             <img src="assets/logo-isvf-transparent.png" alt="Logo Ufficiale ISVF" width="250" height="89" />
-            <p style="color:#334155;font-weight:700;font-size:0.95rem;">
+            <p style="color:var(--text-secondary);font-weight:700;font-size:0.95rem;">
               Isola Sacra Volley &amp; Volley Fiumicino
             </p>
             <div class="stats-row">
@@ -490,10 +515,10 @@
             <div class="pwa-header">
               <img src="assets/icon-192.png" alt="Icona Web App ISVF Volley" class="pwa-app-icon" width="64" height="64" />
               <div>
-                <strong style="font-family:var(--font-display);font-size:1.38rem;text-transform:uppercase;color:var(--navy-900);display:block;line-height:1.1;">
+                <strong style="font-family:var(--font-display);font-size:1.38rem;text-transform:uppercase;color:var(--text-heading);display:block;line-height:1.1;">
                   ISVF Volley • Web App
                 </strong>
-                <span style="font-size:0.88rem;color:var(--text-500);">
+                <span style="font-size:0.88rem;color:var(--text-muted);">
                   Leggerissima, gratuita, apertura istantanea a tutto schermo.
                 </span>
               </div>
@@ -667,7 +692,7 @@
         <div>
           <h4>Navigazione</h4>
           <ul class="footer-links">
-            <li><a href="#partite">Prossime Partite FIPAV &amp; AICS</a></li>
+            <li><a href="#partite">Prossime Partite</a></li>
             <li><a href="calendario.html">Calendario Completo <span class="js-season-label">2026/2027</span></a></li>
             <li><a href="#squadre">Le Nostre Squadre</a></li>
             <li><a href="#palestre">Palestre a Fiumicino</a></li>
@@ -708,6 +733,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=8"></script>
+  <script type="module" src="js/app.js?v=10"></script>
 </body>
 </html>

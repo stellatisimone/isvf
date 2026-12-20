@@ -37,7 +37,7 @@
   --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Layout & Ombre */
+  /*Layout & Ombre */
   --container-max: 1240px;
   --radius-sm: 8px;
   --radius-md: 14px;
@@ -47,6 +47,59 @@
   --shadow-md: 0 10px 28px rgba(7, 30, 70, 0.10);
   --shadow-lg: 0 20px 48px rgba(4, 16, 41, 0.22);
   --header-height: 68px;
+
+  /* Token Semantici Tema Chiaro (Default) */
+  --bg-page: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f8fafc;
+  --bg-control: #f1f5f9;
+  --bg-sticky: rgba(248, 250, 252, 0.95);
+  --border-card: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-heading: #071e46;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --link-brand: #0e76c7;
+  --today-card-bg: linear-gradient(180deg, #fff5f5 0%, #ffffff 48%);
+  --today-card-border: #fca5a5;
+  --loc-home-bg: #dcfce7;
+  --loc-home-border: #86efac;
+  --loc-away-bg: #fef3c7;
+  --loc-away-border: #fcd34d;
+  --soft-blue-bg: #f0f9ff;
+  --soft-blue-border: #bae6fd;
+  --soft-blue-text: #0e76c7;
+}
+
+/* Token Semantici Tema Scuro */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-page: #061124;
+  --bg-alt: #091933;
+  --bg-card: #0f2242;
+  --bg-card-subtle: #0a1830;
+  --bg-control: #152c52;
+  --bg-sticky: rgba(6, 17, 36, 0.94);
+  --border-card: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(148, 163, 184, 0.32);
+  --text-primary: #f1f5f9;
+  --text-heading: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --link-brand: #38bdf8;
+  --today-card-bg: linear-gradient(180deg, rgba(220, 38, 38, 0.22) 0%, #0f2242 58%);
+  --today-card-border: rgba(248, 113, 113, 0.52);
+  --loc-home-bg: rgba(34, 197, 94, 0.18);
+  --loc-home-border: rgba(74, 222, 128, 0.38);
+  --loc-away-bg: rgba(245, 158, 11, 0.18);
+  --loc-away-border: rgba(251, 191, 36, 0.38);
+  --soft-blue-bg: rgba(56, 189, 248, 0.14);
+  --soft-blue-border: rgba(56, 189, 248, 0.35);
+  --soft-blue-text: #38bdf8;
+  --shadow-sm: 0 4px 12px rgba(2, 8, 23, 0.35);
+  --shadow-md: 0 12px 30px rgba(2, 8, 23, 0.5);
 }
 
 /* Reset & Base */
@@ -66,11 +119,12 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--surface-50);
-  color: var(--text-900);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
   line-height: 1.55;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 img {
@@ -233,6 +287,34 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--white);
+  transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: var(--azure-400);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .theme-toggle__moon {
+  display: none;
+}
+
+html:not([data-theme="dark"]) .theme-toggle__sun {
+  display: none;
 }
 
 .btn-yt-header {
@@ -610,12 +692,12 @@ button {
 .match-center-panel {
   position: relative;
   z-index: 1;
-  background: var(--white);
-  color: var(--text-900);
+  background: var(--bg-card);
+  color: var(--text-primary);
   border-radius: var(--radius-lg);
   padding: 16px;
   box-shadow: var(--shadow-lg);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--border-card);
   overflow: hidden;
   max-width: 100%;
 }
@@ -625,7 +707,7 @@ button {
   flex-direction: column;
   gap: 12px;
   padding-bottom: 14px;
-  border-bottom: 1px solid var(--silver-200);
+  border-bottom: 1px solid var(--border-card);
   margin-bottom: 16px;
 }
 
@@ -649,16 +731,16 @@ button {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 /* Tabs Circuito: Tutte (Panoramica FIPAV + AICS) | FIPAV | AICS */
 .fed-tabs {
   display: inline-flex;
-  background: var(--surface-100);
+  background: var(--bg-control);
   padding: 4px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   gap: 4px;
   width: 100%;
 }
@@ -678,7 +760,7 @@ button {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--text-700);
+  color: var(--text-secondary);
   transition: all 0.18s ease;
 }
 
@@ -734,9 +816,9 @@ button {
   min-height: 38px;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
-  background: var(--surface-50);
-  border: 1px solid var(--silver-300);
-  color: var(--text-700);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
@@ -744,13 +826,13 @@ button {
 }
 
 .cat-chip:hover {
-  border-color: var(--azure-600);
-  color: var(--azure-600);
+  border-color: var(--link-brand);
+  color: var(--link-brand);
 }
 
 .cat-chip.is-active {
-  background: var(--navy-800);
-  border-color: var(--navy-800);
+  background: var(--azure-600);
+  border-color: var(--azure-600);
   color: var(--white);
 }
 
@@ -775,7 +857,7 @@ button {
   gap: 10px;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 2px solid var(--surface-100);
+  border-bottom: 1px solid var(--border-card);
 }
 
 .circuit-block__title-wrap {
@@ -812,16 +894,78 @@ button {
   font-size: 1.22rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .circuit-block__sub {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-500);
+  color: var(--text-muted);
 }
 
-/* Griglia Match Cards Mobile-First (minmax(0,1fr) impedisce qualsiasi overflow orizzontale!) */
+.rail-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.rail-arrows {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.rail-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--bg-control);
+  border: 1px solid var(--border-card);
+  color: var(--text-heading);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.rail-arrow-btn:hover {
+  background: var(--azure-600);
+  border-color: var(--azure-600);
+  color: var(--white);
+}
+
+/* Caroselli a Scorrimento Orizzontale Fluido (Prossime Gare & Squadre) */
+.horizontal-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 2px 2px 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.horizontal-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.matches-rail > .match-card {
+  flex: 0 0 min(78vw, 290px);
+  scroll-snap-align: start;
+}
+
+.teams-rail > .team-card {
+  flex: 0 0 min(62vw, 220px);
+  scroll-snap-align: start;
+}
+
+/* Griglia Match Cards (usata nella pagina Calendario Completo) */
 .matches-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -834,8 +978,8 @@ button {
   position: relative;
   min-width: 0;
   max-width: 100%;
-  background: var(--white);
-  border: 1px solid var(--silver-200);
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
   border-left: 4px solid var(--azure-600);
   border-radius: var(--radius-md);
   padding: 14px;
@@ -856,8 +1000,8 @@ button {
 }
 
 .match-card--today {
-  background: linear-gradient(180deg, #fff5f5 0%, #ffffff 48%);
-  border-color: #fca5a5;
+  background: var(--today-card-bg);
+  border-color: var(--today-card-border);
   border-left-width: 5px;
   border-left-color: var(--red-600);
 }
@@ -893,8 +1037,8 @@ button {
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--navy-900);
-  background: var(--surface-100);
+  color: var(--text-heading);
+  background: var(--bg-control);
   padding: 2px 9px;
   border-radius: 6px;
 }
@@ -902,26 +1046,18 @@ button {
 .loc-pill {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  padding: 2px 8px;
+  justify-content: center;
+  font-size: 0.86rem;
+  line-height: 1;
+  padding: 3px 7px;
   border-radius: 6px;
+  background: var(--bg-control);
+  border: 1px solid var(--border-card);
 }
 
-.loc-pill--home {
-  background: #dcfce7;
-  color: #166534;
-  border: 1px solid #86efac;
-}
-
-.loc-pill--away {
-  background: #fef3c7;
-  color: #92400e;
-  border: 1px solid #fcd34d;
+.spotlight-banner .loc-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 /* Tasto unificato Numero Gara FIPAV / Live Score FIPAV */
@@ -932,9 +1068,9 @@ button {
   gap: 5px;
   font-size: 0.76rem;
   font-weight: 800;
-  color: var(--azure-600);
-  background: var(--white);
-  border: 1px solid #bae6fd;
+  color: var(--soft-blue-text);
+  background: var(--soft-blue-bg);
+  border: 1px solid var(--soft-blue-border);
   padding: 3px 9px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -949,10 +1085,10 @@ a.gara-btn:hover {
 }
 
 .gara-btn--live {
-  background: var(--white);
-  color: var(--navy-900);
-  border: 1.5px solid var(--red-600);
-  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  border: 1.5px solid var(--red-500);
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
 }
 
 a.gara-btn--live:hover {
@@ -966,17 +1102,17 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .gara-btn--static {
-  color: var(--text-500);
-  background: var(--surface-100);
-  border-color: var(--silver-200);
+  color: var(--text-muted);
+  background: var(--bg-control);
+  border-color: var(--border-card);
 }
 
 .loc-filter-group {
   display: inline-flex;
-  background: var(--surface-100);
+  background: var(--bg-control);
   padding: 3px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   gap: 3px;
 }
 
@@ -989,12 +1125,12 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 800;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--text-700);
+  color: var(--text-secondary);
   transition: all 0.16s ease;
 }
 
 .loc-filter-btn.is-active {
-  background: var(--navy-800);
+  background: var(--azure-600);
   color: var(--white);
 }
 
@@ -1052,10 +1188,10 @@ a.gara-btn--live:hover .live-dot {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: var(--surface-50);
+  background: var(--bg-card-subtle);
   padding: 6px 10px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   min-width: 0;
 }
 
@@ -1069,7 +1205,7 @@ a.gara-btn--live:hover .live-dot {
 .match-card__date {
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--text-700);
+  color: var(--text-secondary);
   white-space: nowrap;
 }
 
@@ -1077,7 +1213,7 @@ a.gara-btn--live:hover .live-dot {
   font-family: var(--font-display);
   font-size: 1.18rem;
   font-weight: 800;
-  color: var(--navy-900);
+  color: var(--text-heading);
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -1094,13 +1230,13 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--azure-600);
+  color: var(--link-brand);
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
 .match-card--aics .match-card__team-home {
-  color: var(--red-600);
+  color: var(--red-500);
 }
 
 .match-card__opponent-row {
@@ -1115,7 +1251,7 @@ a.gara-btn--live:hover .live-dot {
   font-size: 0.95rem;
   font-weight: 800;
   font-style: italic;
-  color: var(--text-500);
+  color: var(--text-muted);
   text-transform: uppercase;
   flex-shrink: 0;
 }
@@ -1125,7 +1261,7 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.28rem;
   font-weight: 800;
   line-height: 1.1;
-  color: var(--text-900);
+  color: var(--text-primary);
   text-transform: uppercase;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1138,7 +1274,7 @@ a.gara-btn--live:hover .live-dot {
   justify-content: space-between;
   gap: 8px;
   padding-top: 10px;
-  border-top: 1px dashed var(--silver-200);
+  border-top: 1px dashed var(--border-card);
   margin-top: auto;
   min-width: 0;
 }
@@ -1149,7 +1285,7 @@ a.gara-btn--live:hover .live-dot {
   gap: 5px;
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--text-700);
+  color: var(--text-secondary);
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
@@ -1172,46 +1308,45 @@ a.gara-btn--live:hover .live-dot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 38px;
-  padding: 6px 11px;
+  min-width: 36px;
+  min-height: 34px;
+  padding: 5px 9px;
   border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 700;
-  background: var(--surface-100);
-  color: var(--navy-900);
-  border: 1px solid var(--silver-200);
+  font-size: 0.96rem;
+  line-height: 1;
+  background: var(--bg-control);
+  color: var(--text-heading);
+  border: 1px solid var(--border-card);
   transition: all 0.16s ease;
 }
 
 .btn-card-action:hover {
-  background: var(--navy-900);
+  background: var(--azure-600);
   color: var(--white);
-  border-color: var(--navy-900);
+  border-color: var(--azure-600);
+  transform: translateY(-1px);
 }
 
 .btn-card-action--map {
-  background: var(--azure-50);
-  color: var(--azure-600);
-  border-color: #bae6fd;
+  background: var(--bg-control);
+  border-color: var(--border-card);
 }
 
 .btn-card-action--map:hover {
   background: var(--azure-600);
-  color: var(--white);
   border-color: var(--azure-600);
 }
 
 .btn-card-action--live {
-  background: var(--white);
-  color: var(--navy-900);
-  border: 1.5px solid var(--navy-800);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  border: 1.5px solid var(--red-500);
   box-shadow: 0 2px 6px rgba(7, 30, 70, 0.12);
 }
 
 .btn-card-action--live:hover {
-  background: var(--navy-900);
-  border-color: var(--navy-900);
+  background: var(--red-600);
+  border-color: var(--red-600);
   color: var(--white);
 }
 
@@ -1228,7 +1363,7 @@ a.gara-btn--live:hover .live-dot {
 .mc-bottom-bar {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid var(--silver-200);
+  border-top: 1px solid var(--border-card);
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1300,13 +1435,14 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .btn--outline-navy {
-  background: var(--white);
-  color: var(--navy-900);
-  border: 2px solid var(--navy-900);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  border: 2px solid var(--border-strong);
 }
 
 .btn--outline-navy:hover {
-  background: var(--navy-900);
+  background: var(--azure-600);
+  border-color: var(--azure-600);
   color: var(--white);
 }
 
@@ -1318,7 +1454,7 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .section--alt {
-  background: var(--surface-100);
+  background: var(--bg-alt);
 }
 
 .section--navy {
@@ -1339,7 +1475,7 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--red-600);
+  color: var(--red-500);
 }
 
 .section--navy .section-kicker {
@@ -1353,7 +1489,7 @@ a.gara-btn--live:hover .live-dot {
   font-style: italic;
   line-height: 1.02;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .section--navy .section-title {
@@ -1362,7 +1498,7 @@ a.gara-btn--live:hover .live-dot {
 
 .section-desc {
   font-size: 0.98rem;
-  color: var(--text-500);
+  color: var(--text-muted);
   max-width: 660px;
 }
 
@@ -1371,12 +1507,20 @@ a.gara-btn--live:hover .live-dot {
 }
 
 /* ==========================================================================
-   Sezione Le Nostre Squadre
+   Sezione Le Nostre Squadre (Carosello Orizzontale Minimale)
    ========================================================================== */
 .teams-groups {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
+}
+
+.team-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
 }
 
 .team-group__title {
@@ -1384,36 +1528,36 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.35rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-800);
-  margin-bottom: 12px;
+  color: var(--text-heading);
   display: flex;
   align-items: center;
   gap: 10px;
+  flex: 1;
 }
 
 .team-group__title::after {
   content: '';
   flex: 1;
   height: 2px;
-  background: var(--silver-200);
+  background: var(--border-card);
 }
 
 .teams-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
 .team-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-md);
-  padding: 16px;
-  border: 1px solid var(--silver-200);
+  padding: 15px;
+  border: 1px solid var(--border-card);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 11px;
   position: relative;
   overflow: hidden;
   transition: transform 0.18s ease, box-shadow 0.18s ease;
@@ -1447,11 +1591,11 @@ a.gara-btn--live:hover .live-dot {
 
 .team-card__code {
   font-family: var(--font-display);
-  font-size: 1.65rem;
+  font-size: 1.6rem;
   font-weight: 900;
   font-style: italic;
   line-height: 1;
-  color: var(--azure-600);
+  color: var(--link-brand);
 }
 
 .team-card__feds {
@@ -1462,19 +1606,23 @@ a.gara-btn--live:hover .live-dot {
 
 .team-card__name {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
   margin-top: 4px;
 }
 
 .team-card__meta {
-  font-size: 0.84rem;
-  color: var(--text-500);
+  font-size: 0.82rem;
+  color: var(--text-muted);
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.team-card__meta strong {
+  color: var(--text-primary);
 }
 
 .team-card__actions {
@@ -1489,21 +1637,21 @@ a.gara-btn--live:hover .live-dot {
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  min-height: 40px;
-  padding: 8px 11px;
+  min-height: 38px;
+  padding: 7px 11px;
   border-radius: var(--radius-sm);
-  background: var(--surface-50);
-  border: 1px solid var(--silver-200);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-card);
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--navy-900);
+  color: var(--text-heading);
   transition: all 0.16s ease;
 }
 
 .team-card__link:hover {
-  background: var(--navy-900);
+  background: var(--azure-600);
   color: var(--white);
-  border-color: var(--navy-900);
+  border-color: var(--azure-600);
 }
 
 .team-card__link--standings {
@@ -1529,7 +1677,7 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .club-logo-showcase {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 28px 24px;
   text-align: center;
@@ -1548,7 +1696,7 @@ a.gara-btn--live:hover .live-dot {
   gap: 10px;
   margin-top: 16px;
   padding-top: 16px;
-  border-top: 1px solid var(--silver-200);
+  border-top: 1px solid var(--border-card);
 }
 
 .stat-item__num {
@@ -1556,18 +1704,18 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.9rem;
   font-weight: 900;
   line-height: 1;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .stat-item__num--red {
-  color: var(--red-600);
+  color: var(--red-500);
 }
 
 .stat-item__label {
   font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  color: var(--text-500);
+  color: var(--text-muted);
   margin-top: 4px;
 }
 
@@ -1706,10 +1854,10 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .venue-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 20px;
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
@@ -1723,8 +1871,8 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--azure-600);
-  background: var(--azure-50);
+  color: var(--soft-blue-text);
+  background: var(--soft-blue-bg);
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   margin-bottom: 8px;
@@ -1735,7 +1883,7 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.45rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .venue-card__address {
@@ -1744,13 +1892,13 @@ a.gara-btn--live:hover .live-dot {
   gap: 8px;
   font-size: 0.92rem;
   font-weight: 700;
-  color: var(--text-700);
+  color: var(--text-secondary);
   margin-top: 6px;
 }
 
 .venue-card__desc {
   font-size: 0.88rem;
-  color: var(--text-500);
+  color: var(--text-muted);
   margin-top: 8px;
 }
 
@@ -1760,24 +1908,24 @@ a.gara-btn--live:hover .live-dot {
   justify-content: space-between;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid var(--surface-100);
+  border-top: 1px solid var(--border-card);
   flex-wrap: wrap;
 }
 
 .venue-card__count {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--navy-800);
+  color: var(--link-brand);
 }
 
 /* ==========================================================================
    Sezione "Aggiungi alla Home del Telefono" (Web App / PWA)
    ========================================================================== */
 .pwa-box {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 22px 18px;
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
@@ -1797,10 +1945,10 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .pwa-status-hint {
-  background: var(--azure-50);
-  border: 1px solid #7dd3fc;
+  background: var(--soft-blue-bg);
+  border: 1px solid var(--soft-blue-border);
   border-left: 4px solid var(--azure-600);
-  color: var(--navy-900);
+  color: var(--text-primary);
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
@@ -1808,9 +1956,9 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .pwa-guide-card.is-highlighted {
-  border: 2px solid var(--red-600);
-  background: #fff5f5;
-  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.14);
+  border: 2px solid var(--red-500);
+  background: var(--today-card-bg);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.16);
 }
 
 .pwa-app-icon {
@@ -1828,8 +1976,8 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .pwa-guide-card {
-  background: var(--surface-50);
-  border: 1px solid var(--silver-200);
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
   padding: 16px;
   display: flex;
@@ -1843,7 +1991,7 @@ a.gara-btn--live:hover .live-dot {
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 10px;
-  border-bottom: 1px solid var(--silver-200);
+  border-bottom: 1px solid var(--border-card);
 }
 
 .pwa-guide-card__title {
@@ -1851,7 +1999,7 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.3rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -1869,14 +2017,14 @@ a.gara-btn--live:hover .live-dot {
   align-items: flex-start;
   gap: 10px;
   font-size: 0.9rem;
-  color: var(--text-700);
+  color: var(--text-secondary);
 }
 
 .pwa-step-num {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--white);
   font-family: var(--font-display);
   font-size: 0.88rem;
@@ -1902,11 +2050,11 @@ a.gara-btn--live:hover .live-dot {
   gap: 4px;
   padding: 1px 7px;
   border-radius: 5px;
-  background: var(--white);
-  border: 1px solid var(--silver-300);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
   font-weight: 700;
   font-size: 0.82rem;
-  color: var(--navy-900);
+  color: var(--text-heading);
   vertical-align: baseline;
 }
 
@@ -1920,10 +2068,10 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .contact-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-md);
   padding: 18px;
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
@@ -1932,7 +2080,7 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .contact-card:hover {
-  border-color: var(--azure-600);
+  border-color: var(--link-brand);
   transform: translateY(-2px);
 }
 
@@ -1940,8 +2088,8 @@ a.gara-btn--live:hover .live-dot {
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: var(--azure-50);
-  color: var(--azure-600);
+  background: var(--soft-blue-bg);
+  color: var(--soft-blue-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1949,8 +2097,8 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .contact-card--ig .contact-card__icon {
-  background: var(--red-50);
-  color: var(--red-600);
+  background: rgba(220, 38, 38, 0.14);
+  color: var(--red-500);
 }
 
 .contact-card__label {
@@ -1958,13 +2106,13 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-500);
+  color: var(--text-muted);
 }
 
 .contact-card__value {
   font-size: 1rem;
   font-weight: 800;
-  color: var(--navy-900);
+  color: var(--text-heading);
   word-break: break-all;
 }
 
@@ -2031,11 +2179,11 @@ a.gara-btn--live:hover .live-dot {
 }
 
 .filters-card {
-  background: var(--white);
+  background: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 16px;
   box-shadow: var(--shadow-md);
-  border: 1px solid var(--silver-200);
+  border: 1px solid var(--border-card);
   margin-top: -18px;
   margin-bottom: 24px;
   position: relative;
@@ -2062,7 +2210,7 @@ a.gara-btn--live:hover .live-dot {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--text-500);
+  color: var(--text-muted);
 }
 
 .filter-input,
@@ -2071,19 +2219,19 @@ a.gara-btn--live:hover .live-dot {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--silver-300);
-  background: var(--surface-50);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-subtle);
   font-family: inherit;
   font-size: 0.94rem;
   font-weight: 600;
-  color: var(--text-900);
+  color: var(--text-primary);
 }
 
 .filter-input:focus,
 .filter-select:focus {
   outline: 2px solid var(--azure-600);
   border-color: var(--azure-600);
-  background: var(--white);
+  background: var(--bg-card);
 }
 
 .filters-bar-bottom {
@@ -2091,12 +2239,12 @@ a.gara-btn--live:hover .live-dot {
   flex-direction: column;
   gap: 10px;
   padding-top: 10px;
-  border-top: 1px solid var(--surface-100);
+  border-top: 1px solid var(--border-card);
 }
 
 .scope-toggle {
   display: inline-flex;
-  background: var(--surface-100);
+  background: var(--bg-control);
   padding: 4px;
   border-radius: var(--radius-sm);
   gap: 4px;
@@ -2109,11 +2257,11 @@ a.gara-btn--live:hover .live-dot {
   border-radius: 6px;
   font-size: 0.84rem;
   font-weight: 700;
-  color: var(--text-700);
+  color: var(--text-secondary);
 }
 
 .scope-btn.is-active {
-  background: var(--navy-900);
+  background: var(--azure-600);
   color: var(--white);
 }
 
@@ -2125,11 +2273,11 @@ a.gara-btn--live:hover .live-dot {
   position: sticky;
   top: var(--header-height);
   z-index: 20;
-  background: rgba(248, 250, 252, 0.95);
+  background: var(--bg-sticky);
   backdrop-filter: blur(8px);
   padding: 10px 0;
   margin-bottom: 12px;
-  border-bottom: 2px solid var(--navy-800);
+  border-bottom: 2px solid var(--azure-600);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2140,22 +2288,22 @@ a.gara-btn--live:hover .live-dot {
   font-size: 1.45rem;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--text-heading);
 }
 
 .month-group__count {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--text-500);
+  color: var(--text-muted);
 }
 
 .empty-state {
   text-align: center;
   padding: 36px 20px;
-  background: var(--surface-50);
+  background: var(--bg-card-subtle);
   border-radius: var(--radius-md);
-  border: 1px dashed var(--silver-300);
-  color: var(--text-500);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
 }
 
 .match-card__inline-dt {
@@ -2209,6 +2357,11 @@ a.gara-btn--live:hover .live-dot {
   .btn-yt-header {
     min-height: 36px;
     padding: 6px 10px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
   }
 
   /* Hero molto più snello: mostra subito le partite nella prima schermata */
@@ -2537,9 +2690,10 @@ a.gara-btn--live:hover .live-dot {
   }
 
   .btn-card-action {
-    min-height: 28px;
-    padding: 3px 8px;
-    font-size: 0.73rem;
+    min-width: 32px;
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 0.88rem;
   }
 
   .lbl-cal-full {
@@ -2900,6 +3054,18 @@ a.gara-btn--live:hover .live-dot {
   .matches-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+
+  .matches-rail > .match-card {
+    flex: 0 0 330px;
+  }
+
+  .teams-rail > .team-card {
+    flex: 0 0 255px;
+  }
+
+  .rail-arrows {
+    display: inline-flex;
   }
 
   .mc-bottom-bar {

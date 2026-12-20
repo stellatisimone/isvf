@@ -28,6 +28,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent.parent
 CALENDARI_DIR = ROOT / "calendari"
 CLUB_JSON = ROOT / "data" / "club.json"
+VARIAZIONI_JSON = ROOT / "data" / "variazioni.json"
 OUTPUT_JSON = ROOT / "data" / "matches.json"
 EXTRACTED_CSV = CALENDARI_DIR / "partite_estratte.csv"
 
@@ -686,6 +687,64 @@ def build_all() -> dict:
                 f"  [AICS]  {ac:10s} -> {len(items):2d} gare ISVF "
                 f"(Casa: {sum(1 for x in items if x['isHome']):2d}, "
                 f"Trasferta: {sum(1 for x in items if not x['isHome']):2d})"
+            )
+
+    # Applica eventuali spostamenti / ripetizioni / gare extra da data/variazioni.json
+    if VARIAZIONI_JSON.exists():
+        var_data = json.loads(VARIAZIONI_JSON.read_text(encoding="utf-8"))
+        for ov in var_data.get("overrides", []):
+            ov_fed = clean_spaces(ov.get("federation", "FIPAV")).upper()
+            ov_cat = normalize_cat_code(ov.get("categoryCode", ""))
+            ov_num = clean_spaces(str(ov.get("matchNumber", "")))
+            applied = 0
+            for rm in raw_matches:
+                if (
+                    rm["federation"] == ov_fed
+                    and rm["categoryCode"] == ov_cat
+                    and str(rm["matchNumber"]) == ov_num
+                ):
+                    if ov.get("date"):
+                        rm["date_obj"] = datetime.strptime(ov["date"], "%Y-%m-%d").date()
+                    if ov.get("time"):
+                        hh_s, mm_s = ov["time"].replace(".", ":").split(":")[:2]
+                        rm["hour"], rm["minute"] = int(hh_s), int(mm_s)
+                    if "isHome" in ov:
+                        rm["isHome"] = bool(ov["isHome"])
+                    if ov.get("venue"):
+                        v_info = resolve_venue(
+                            ov["venue"], rm["isHome"], club_venues, federation=ov_fed
+                        )
+                        rm["rawVenue"] = ov["venue"]
+                        rm.update(v_info)
+                    applied += 1
+            if applied:
+                print(
+                    f"  [VARIAZIONE] {ov_fed} {ov_cat} Gara #{ov_num} -> "
+                    f"{ov.get('date')} ore {ov.get('time')} @ {ov.get('venue', '')}"
+                )
+
+        for add in var_data.get("additions", []):
+            add_fed = clean_spaces(add.get("federation", "FIPAV")).upper()
+            add_cat = normalize_cat_code(add["categoryCode"])
+            d_obj = datetime.strptime(add["date"], "%Y-%m-%d").date()
+            hh_s, mm_s = add["time"].replace(".", ":").split(":")[:2]
+            is_home = bool(add.get("isHome", True))
+            v_info = resolve_venue(add["venue"], is_home, club_venues, federation=add_fed)
+            raw_matches.append(
+                {
+                    "date_obj": d_obj,
+                    "hour": int(hh_s),
+                    "minute": int(mm_s),
+                    "federation": add_fed,
+                    "categoryCode": add_cat,
+                    "matchNumber": clean_spaces(str(add.get("matchNumber", ""))),
+                    "gironeUrl": add.get("gironeUrl", girone_urls_by_cat.get(add_cat, "")),
+                    "homeTeam": clean_spaces(add["homeTeam"]),
+                    "awayTeam": clean_spaces(add["awayTeam"]),
+                    "isHome": is_home,
+                    "rawVenue": add["venue"],
+                    **v_info,
+                }
             )
 
     # Costruisce oggetti partita finali e categorie scoperte

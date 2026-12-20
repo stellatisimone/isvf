@@ -21,7 +21,7 @@ if [[ "$PUBLISH" == true ]]; then
     exit 0
   fi
   echo "==> Invio aggiornamento calendario online su GitHub Pages..."
-  git add data/matches.json
+  git add data/matches.json data/variazioni.json
   if git diff --cached --quiet; then
     echo "==> Nessuna differenza rispetto all'ultimo calendario pubblicato."
   else
