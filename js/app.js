@@ -885,9 +885,12 @@ function initCalendarPage(club, matchesData) {
    ========================================================================== */
 function initPwaInstallPrompt() {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch((err) => {
-      console.warn('Registrazione Service Worker non riuscita:', err);
-    });
+    navigator.serviceWorker
+      .register('sw.js')
+      .then((reg) => reg.update())
+      .catch((err) => {
+        console.warn('Registrazione Service Worker non riuscita:', err);
+      });
   }
 
   let deferredPrompt = null;
@@ -980,8 +983,8 @@ async function bootstrap() {
 
   try {
     const [clubRes, matchesRes] = await Promise.all([
-      fetch('data/club.json'),
-      fetch('data/matches.json'),
+      fetch('data/club.json', { cache: 'no-cache' }),
+      fetch('data/matches.json', { cache: 'no-cache' }),
     ]);
     if (!clubRes.ok || !matchesRes.ok) {
       throw new Error('Impossibile caricare i file dati JSON');

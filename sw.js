@@ -5,7 +5,7 @@
      e mantiene una copia di backup consultabile anche in palestre senza segnale!
    ========================================================================== */
 
-const CACHE_NAME = 'isvf-webapp-v5';
+const CACHE_NAME = 'isvf-webapp-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -47,9 +47,9 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first con fallback su cache locale (così le modifiche al CSV si vedono subito!)
+  // Network-first forzando la rivalidazione HTTP (evita i 10 minuti di cache browser di GitHub Pages!)
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, { cache: 'no-cache' })
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
