@@ -153,6 +153,27 @@ def write_png_rgba(
     path.write_bytes(out)
 
 
+def write_png_rgb(
+    path: Path, width: int, height: int, pixels: list[list[tuple[int, int, int, int]]]
+) -> None:
+    """Scrive un PNG RGB a 24-bit puro (color_type=2, zero canale alpha) per iOS/PWA."""
+    raw_rows = bytearray()
+    for row in pixels:
+        raw_rows.append(0)  # Filter 0 (None)
+        for r, g, b, _ in row:
+            raw_rows.extend((r, g, b))
+
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
+    compressed = zlib.compress(bytes(raw_rows), level=9)
+    out = (
+        b"\x89PNG\r\n\x1a\n"
+        + _png_chunk(b"IHDR", ihdr)
+        + _png_chunk(b"IDAT", compressed)
+        + _png_chunk(b"IEND", b"")
+    )
+    path.write_bytes(out)
+
+
 def resize_rgba_bilinear(
     pixels: list[list[tuple[int, int, int, int]]], src_w: int, src_h: int, dst_w: int, dst_h: int
 ) -> list[list[tuple[int, int, int, int]]]:
@@ -248,26 +269,22 @@ def extract_transparent_logo() -> None:
     transparent_path = ASSETS_DIR / "logo-isvf-transparent.png"
     write_png_rgba(transparent_path, cw, ch, cropped)
 
-    # Genera favicon quadrata con sfondo Blu Navy ISVF (#071E46) e angoli arrotondati
-    size = max(cw, ch) + 36
+    # 1. Master quadrato pieno (100% opaco #071E46, zero trasparenza e zero angoli tagliati)
+    #    Richiesto da iOS (apple-touch-icon 180x180) e da Android/PWA maskable (192x192, 512x512)
+    size = max(cw, ch) + 48
     radius = int(size * 0.18)
     navy_bg = (7, 30, 70)
     offset_x = (size - cw) // 2
     offset_y = (size - ch) // 2
 
+    fullbleed_pixels: list[list[tuple[int, int, int, int]]] = []
     favicon_pixels: list[list[tuple[int, int, int, int]]] = []
     for fy in range(size):
-        frow: list[tuple[int, int, int, int]] = []
+        full_row: list[tuple[int, int, int, int]] = []
+        fav_row: list[tuple[int, int, int, int]] = []
+        cy = fy + 0.5
         for fx in range(size):
-            # Maschera quadrata arrotondata
-            dx = max(radius - fx, 0, fx - (size - 1 - radius))
-            dy = max(radius - fy, 0, fy - (size - 1 - radius))
-            dist = (dx * dx + dy * dy) ** 0.5
-            if dist > radius + 0.5:
-                frow.append((0, 0, 0, 0))
-                continue
-            bg_alpha = 255 if dist <= radius - 0.5 else int(round(255 * (radius + 0.5 - dist)))
-
+            cx = fx + 0.5
             br, bg_g, bb = navy_bg
             lx = fx - offset_x
             ly = fy - offset_y
@@ -279,19 +296,38 @@ def extract_transparent_logo() -> None:
                     bg_g = int(round(lg * af + bg_g * (1 - af)))
                     bb = int(round(lb * af + bb * (1 - af)))
 
-            frow.append((br, bg_g, bb, bg_alpha))
-        favicon_pixels.append(frow)
+            full_row.append((br, bg_g, bb, 255))
+
+            # Maschera arrotondata (usata SOLO per la favicon delle tab browser desktop)
+            dx = max(radius - cx, 0.0, cx - (size - radius))
+            dy = max(radius - cy, 0.0, cy - (size - radius))
+            dist = (dx * dx + dy * dy) ** 0.5
+            if dist >= radius + 0.5:
+                fav_row.append((0, 0, 0, 0))
+            else:
+                bg_alpha = 255 if dist <= radius - 0.5 else int(round(255 * (radius + 0.5 - dist)))
+                fav_row.append((br, bg_g, bb, bg_alpha))
+
+        fullbleed_pixels.append(full_row)
+        favicon_pixels.append(fav_row)
 
     favicon_path = ASSETS_DIR / "favicon.png"
     write_png_rgba(favicon_path, size, size, favicon_pixels)
 
-    # Genera icone standard PWA 192x192 e 512x512 richieste da Chrome/Android per il bottone "Installa Web App"
+    # Genera apple-touch-icon.png (180x180) e icone PWA (192x192, 512x512) come RGB puro 24-bit senza alpha
+    apple_resized = resize_rgba_bilinear(fullbleed_pixels, size, size, 180, 180)
+    apple_icon_path = ASSETS_DIR / "apple-touch-icon.png"
+    write_png_rgb(apple_icon_path, 180, 180, apple_resized)
+
     for pwa_size in (192, 512):
-        resized = resize_rgba_bilinear(favicon_pixels, size, size, pwa_size, pwa_size)
-        write_png_rgba(ASSETS_DIR / f"icon-{pwa_size}.png", pwa_size, pwa_size, resized)
+        resized = resize_rgba_bilinear(fullbleed_pixels, size, size, pwa_size, pwa_size)
+        write_png_rgb(ASSETS_DIR / f"icon-{pwa_size}.png", pwa_size, pwa_size, resized)
 
     print(f"Logo trasparente generato: {transparent_path} ({cw}x{ch}px)")
-    print(f"Favicon e icone PWA generate: {favicon_path} ({size}x{size}px), icon-192.png, icon-512.png")
+    print(
+        f"Icone generate: {favicon_path.name} ({size}x{size} RGBA), "
+        f"{apple_icon_path.name} (180x180 RGB opaco), icon-192.png, icon-512.png"
+    )
 
 
 if __name__ == "__main__":
