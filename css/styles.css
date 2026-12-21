@@ -390,6 +390,7 @@ html:not([data-theme="dark"]) .theme-toggle__sun {
   color: var(--white);
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
+  flex-shrink: 0;
 }
 
 .menu-toggle svg {
@@ -2352,15 +2353,16 @@ a.gara-btn--live:hover .live-dot {
   }
 
   .brand__logo {
-    height: 32px;
+    height: 33px;
   }
 
-  .brand__sub {
-    font-size: 0.7rem;
+  .brand__text {
+    display: none;
   }
 
-  .brand__city {
-    font-size: 0.62rem;
+  .header-actions {
+    gap: 6px;
+    flex-shrink: 0;
   }
 
   .menu-toggle {
@@ -2370,8 +2372,12 @@ a.gara-btn--live:hover .live-dot {
 
   .btn-ig-header,
   .btn-yt-header {
+    width: 36px;
+    height: 36px;
     min-height: 36px;
-    padding: 6px 10px;
+    padding: 0;
+    justify-content: center;
+    flex-shrink: 0;
   }
 
   .theme-toggle {
