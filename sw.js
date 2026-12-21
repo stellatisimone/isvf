@@ -5,7 +5,7 @@
      e mantiene una copia di backup consultabile anche in palestre senza segnale!
    ========================================================================== */
 
-const CACHE_NAME = 'isvf-webapp-v11';
+const CACHE_NAME = 'isvf-webapp-v12';
 const CORE_ASSETS = [
   './',
   './index.html',

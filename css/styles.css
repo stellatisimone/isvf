@@ -1848,9 +1848,24 @@ a.gara-btn--live:hover .live-dot {
    Sezione Palestre (3 Impianti Casalinghi)
    ========================================================================== */
 .venues-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 2px 2px 8px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.venues-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.venues-grid > .venue-card {
+  flex: 0 0 min(78vw, 310px);
+  scroll-snap-align: start;
 }
 
 .venue-card {
@@ -3199,7 +3214,15 @@ a.gara-btn--live:hover .live-dot {
   }
 
   .venues-grid {
-    grid-template-columns: repeat(3, 1fr);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    overflow: visible;
+    padding: 0;
+  }
+
+  .venues-grid > .venue-card {
+    flex: initial;
   }
 
   .contacts-grid {

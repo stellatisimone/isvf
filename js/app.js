@@ -564,7 +564,7 @@ function initHomePage(club, matchesData) {
 
   function renderHomeMatches() {
     if (!containerEl) return;
-    const { fCount: locFipavCount, aCount: locAicsCount } = updateFedTabCounts();
+    updateFedTabCounts();
     const filtered = upcoming.filter((m) => {
       if (!matchPassesLoc(m)) return false;
       if (state.fed !== 'ALL' && m.federation !== state.fed) return false;
@@ -572,71 +572,6 @@ function initHomePage(club, matchesData) {
       return true;
     });
 
-    const locQuery = state.loc !== 'ALL' ? `&loc=${encodeURIComponent(state.loc)}` : '';
-
-    // Vista Predefinita "FIPAV + AICS": mette ENTRAMBI i circuiti in primo piano con scorrimento orizzontale!
-    if (state.fed === 'ALL' && state.cat === 'ALL') {
-      const fipavNext = filtered.filter((m) => m.federation === 'FIPAV').slice(0, 10);
-      const aicsNext = filtered.filter((m) => m.federation === 'AICS').slice(0, 8);
-
-      let html = '';
-
-      if (fipavNext.length > 0) {
-        html += `
-          <div class="circuit-block">
-            <div class="circuit-block__header">
-              <div class="circuit-block__title-wrap">
-                <span class="circuit-pill circuit-pill--fipav">FIPAV</span>
-                <h3 class="circuit-block__title">Prossime Gare FIPAV</h3>
-              </div>
-              <div class="rail-header-actions">
-                <div class="rail-arrows">
-                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-fipav" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
-                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-fipav" data-dir="1" aria-label="Scorri a destra">›</button>
-                </div>
-                <a href="calendario.html?fed=FIPAV${locQuery}" class="circuit-block__sub" style="color:var(--link-brand);font-weight:800;">
-                  Tutte (${locFipavCount}) →
-                </a>
-              </div>
-            </div>
-            <div class="horizontal-rail matches-rail" id="rail-fipav">
-              ${fipavNext.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      if (aicsNext.length > 0) {
-        html += `
-          <div class="circuit-block">
-            <div class="circuit-block__header">
-              <div class="circuit-block__title-wrap">
-                <span class="circuit-pill circuit-pill--aics">AICS</span>
-                <h3 class="circuit-block__title">Prossime Gare AICS</h3>
-              </div>
-              <div class="rail-header-actions">
-                <div class="rail-arrows">
-                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-aics" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
-                  <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-aics" data-dir="1" aria-label="Scorri a destra">›</button>
-                </div>
-                <a href="calendario.html?fed=AICS${locQuery}" class="circuit-block__sub" style="color:var(--red-500);font-weight:800;">
-                  Tutte (${locAicsCount}) →
-                </a>
-              </div>
-            </div>
-            <div class="horizontal-rail matches-rail" id="rail-aics">
-              ${aicsNext.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      containerEl.innerHTML =
-        html || `<div class="empty-state">Nessuna partita in programma al momento.</div>`;
-      return;
-    }
-
-    // Vista Filtrata per Circuito o Categoria specifica (anch'essa a scorrimento orizzontale fluido)
     if (filtered.length === 0) {
       containerEl.innerHTML = `
         <div class="empty-state">
@@ -651,17 +586,31 @@ function initHomePage(club, matchesData) {
       return;
     }
 
-    const shown = filtered.slice(0, 14);
+    const params = new URLSearchParams();
+    if (state.fed !== 'ALL') params.set('fed', state.fed);
+    if (state.cat !== 'ALL') params.set('cat', state.cat);
+    if (state.loc !== 'ALL') params.set('loc', state.loc);
+    const calHref = params.toString() ? `calendario.html?${params.toString()}` : 'calendario.html';
+
+    // Unica riga orizzontale in rigoroso ordine cronologico (mantenendo badge e colori FIPAV / AICS)
+    const shown = filtered.slice(0, 20);
     containerEl.innerHTML = `
       <div class="circuit-block">
         <div class="circuit-block__header">
-          <span class="circuit-block__sub">${shown.length} di ${filtered.length} prossime gare</span>
-          <div class="rail-arrows">
-            <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-filtered" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
-            <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-filtered" data-dir="1" aria-label="Scorri a destra">›</button>
+          <div class="circuit-block__title-wrap">
+            <h3 class="circuit-block__title">Prossime Gare</h3>
+          </div>
+          <div class="rail-header-actions">
+            <div class="rail-arrows">
+              <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-upcoming" data-dir="-1" aria-label="Scorri a sinistra">‹</button>
+              <button type="button" class="rail-arrow-btn js-rail-arrow" data-rail="rail-upcoming" data-dir="1" aria-label="Scorri a destra">›</button>
+            </div>
+            <a href="${calHref}" class="circuit-block__sub" style="color:var(--link-brand);font-weight:800;">
+              Tutte (${filtered.length}) →
+            </a>
           </div>
         </div>
-        <div class="horizontal-rail matches-rail" id="rail-filtered">
+        <div class="horizontal-rail matches-rail" id="rail-upcoming">
           ${shown.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
         </div>
       </div>
