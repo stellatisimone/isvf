@@ -2454,6 +2454,288 @@ a.gara-btn--live:hover .live-dot {
   color: var(--text-muted);
 }
 
+/* Elenco Compatto Espandibile (Accordion) per Calendario Completo */
+.cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-left: 4px solid var(--azure-600);
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cal-item--aics {
+  border-left-color: var(--red-600);
+}
+
+.cal-item--today {
+  background: var(--today-card-bg);
+  border-color: var(--today-card-border);
+  border-left-width: 5px;
+  border-left-color: var(--red-600);
+}
+
+.cal-item[open] {
+  box-shadow: var(--shadow-md);
+}
+
+.cal-item__summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  min-height: 46px;
+  user-select: none;
+}
+
+.cal-item__summary::-webkit-details-marker {
+  display: none;
+}
+
+.cal-item__dt {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 56px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-item__wday {
+  display: none;
+}
+
+.cal-item__date {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cal-item__time {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-heading);
+}
+
+.cal-item__tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.circuit-pill--xs {
+  font-size: 0.62rem;
+  padding: 2px 5px;
+}
+
+.cal-item__cat {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-heading);
+  background: var(--bg-control);
+  border: 1px solid var(--border-card);
+  padding: 1px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+.cal-item__loc {
+  font-size: 0.86rem;
+  line-height: 1;
+}
+
+.cal-item__matchup {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cal-item__myteam {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--link-brand);
+  flex-shrink: 0;
+}
+
+.cal-item--aics .cal-item__myteam {
+  color: var(--red-500);
+}
+
+.cal-item__vs {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cal-item__opp {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cal-item__venue-inline {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cal-item__chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.cal-item[open] .cal-item__chevron {
+  transform: rotate(180deg);
+  color: var(--link-brand);
+}
+
+.cal-item__body {
+  padding: 10px 12px 12px;
+  border-top: 1px dashed var(--border-card);
+  background: var(--bg-card-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cal-item__detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cal-item__detail-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--link-brand);
+}
+
+.cal-item--aics .cal-item__detail-top {
+  color: var(--red-500);
+}
+
+.cal-item__detail-loc {
+  color: var(--text-secondary);
+  font-weight: 700;
+  text-transform: none;
+}
+
+.cal-item__detail-teams {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-heading);
+  line-height: 1.15;
+}
+
+.cal-item__detail-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.cal-item__detail-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .cal-item__summary {
+    padding: 10px 16px;
+    gap: 14px;
+  }
+
+  .cal-item__dt {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+    width: 142px;
+  }
+
+  .cal-item__wday {
+    display: inline;
+  }
+
+  .cal-item__date {
+    font-size: 0.82rem;
+  }
+
+  .cal-item__time {
+    font-size: 1.02rem;
+  }
+
+  .cal-item__tags {
+    width: 170px;
+  }
+
+  .cal-item__myteam {
+    display: inline;
+  }
+
+  .cal-item__opp {
+    font-size: 1.06rem;
+  }
+
+  .cal-item__venue-inline {
+    display: inline-block;
+  }
+
+  .cal-item__body {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+}
+
 .empty-state {
   text-align: center;
   padding: 36px 20px;

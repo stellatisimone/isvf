@@ -167,6 +167,109 @@ function formatShortCat(match) {
     .replace(/\bFemminile\b/gi, 'F');
 }
 
+function formatCompactCat(match) {
+  return formatShortCat(match).replace(/^Under\s+/i, 'U');
+}
+
+function renderCalendarAccordionRow(match, now = new Date(), categoriesCfg = {}, youtubeStreamsUrl = 'https://www.youtube.com/@isvf6364/streams') {
+  const isAics = match.federation === 'AICS';
+  const relBadge = getRelativeDayBadge(match, now);
+  const myTeam = match.isHome ? match.homeTeam : match.awayTeam;
+  const opponentTeam = match.isHome ? match.awayTeam : match.homeTeam;
+  const locIcon = match.isHome ? '🏠' : '🚌';
+  const locTitle = match.isHome ? 'Partita in Casa' : 'Partita in Trasferta';
+  const pillClass = isAics ? 'circuit-pill--aics' : 'circuit-pill--fipav';
+  const weekdayShort = match.weekday.slice(0, 3);
+  const compactCat = formatCompactCat(match);
+  const showYt = isMatchInLiveWindow(match, now);
+
+  const itemClasses = [
+    'cal-item',
+    isAics ? 'cal-item--aics' : 'cal-item--fipav',
+    relBadge && relBadge.isToday ? 'cal-item--today' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return `
+    <details class="${itemClasses}">
+      <summary class="cal-item__summary">
+        <div class="cal-item__dt">
+          <span class="cal-item__date"><span class="cal-item__wday">${escapeHtml(weekdayShort)} </span>${match.day} ${escapeHtml(match.monthShort)}</span>
+          <span class="cal-item__time">${escapeHtml(match.time)}</span>
+        </div>
+
+        <div class="cal-item__tags">
+          <span class="circuit-pill circuit-pill--xs ${pillClass}">${escapeHtml(match.federation)}</span>
+          <span class="cal-item__cat" title="${escapeHtml(match.categoryName)}">${escapeHtml(compactCat)}</span>
+          <span class="cal-item__loc" title="${locTitle}" aria-label="${locTitle}">${locIcon}</span>
+        </div>
+
+        <div class="cal-item__matchup">
+          <span class="cal-item__myteam">${escapeHtml(myTeam)}</span>
+          <span class="cal-item__vs">vs</span>
+          <span class="cal-item__opp">${escapeHtml(opponentTeam)}</span>
+        </div>
+
+        <span class="cal-item__venue-inline" title="${escapeHtml(match.venueFullName)}">${escapeHtml(match.venueName)}</span>
+
+        <span class="cal-item__chevron" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </span>
+      </summary>
+
+      <div class="cal-item__body">
+        <div class="cal-item__detail-main">
+          <div class="cal-item__detail-top">
+            <span class="cal-item__detail-cat">${escapeHtml(match.federation)} • ${escapeHtml(formatShortCat(match))}</span>
+            <span class="cal-item__detail-loc">${locIcon} ${match.isHome ? 'Casa' : 'Trasferta'}</span>
+            ${
+              relBadge
+                ? `<span class="day-flag ${relBadge.cls}">${escapeHtml(relBadge.label)}</span>`
+                : ''
+            }
+          </div>
+
+          <div class="cal-item__detail-teams">
+            ${escapeHtml(match.homeTeam)} <span class="match-card__vs">vs</span> ${escapeHtml(match.awayTeam)}
+          </div>
+
+          <div class="cal-item__detail-meta">
+            <span>${escapeHtml(match.weekday)} ${match.day} ${escapeHtml(match.monthShort)} ${match.year} • <strong>Ore ${escapeHtml(match.time)}</strong></span>
+            <span>${escapeHtml(match.venueFullName)} — ${escapeHtml(match.venueAddress)}</span>
+          </div>
+        </div>
+
+        <div class="cal-item__detail-actions">
+          ${
+            showYt
+              ? `<a href="${escapeHtml(youtubeStreamsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn--red" style="min-height:34px;padding:4px 10px;font-size:0.82rem;">▶ Diretta</a>`
+              : ''
+          }
+          ${renderFusedGaraControl(match, now, categoriesCfg)}
+          <a
+            href="${escapeHtml(match.mapsUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-card-action btn-card-action--map"
+            title="Apri in Google Maps"
+            aria-label="Apri mappa per ${escapeHtml(match.venueName)}"
+          >📍</a>
+          <button
+            type="button"
+            class="btn-card-action js-ics-single"
+            data-match-id="${escapeHtml(match.id)}"
+            title="Aggiungi al Calendario"
+            aria-label="Salva gara nel calendario"
+          >📅</button>
+        </div>
+      </div>
+    </details>
+  `;
+}
+
 function renderMatchCard(match, now = new Date(), _mobileExtra = false, categoriesCfg = {}) {
   const isAics = match.federation === 'AICS';
   const relBadge = getRelativeDayBadge(match, now);
@@ -960,8 +1063,8 @@ function initCalendarPage(club, matchesData) {
               group.items.length === 1 ? 'gara' : 'gare'
             }</span>
           </div>
-          <div class="matches-grid matches-grid--3col">
-            ${group.items.map((m) => renderMatchCard(m, now, false, categoriesCfg)).join('')}
+          <div class="cal-list">
+            ${group.items.map((m) => renderCalendarAccordionRow(m, now, categoriesCfg, club.socials?.youtubeStreamsUrl)).join('')}
           </div>
         </div>
       `;
