@@ -1156,6 +1156,7 @@ async function bootstrap() {
   initMobileDrawer();
   initPwaInstallPrompt();
   const page = document.body.dataset.page || 'home';
+  if (page === 'privacy') return;
 
   try {
     const [clubRes, matchesRes] = await Promise.all([

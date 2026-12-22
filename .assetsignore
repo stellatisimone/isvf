@@ -1,0 +1,14 @@
+.git
+.github
+.gitignore
+.nojekyll
+scripts
+calendari
+aggiorna.sh
+README.md
+GUIDA_MANUTENZIONE.md
+*.md
+*.csv
+*.pdf
+*.xls
+*.xlsx
